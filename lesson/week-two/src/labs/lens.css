@@ -1,0 +1,357 @@
+#app .lightCmd {
+  align-items: center;
+  flex: none;
+}
+#app .lightCmd button[data-act='shape'] {
+  color: #135470;
+  background: #e2eef4;
+  border-color: #b7d6e5;
+}
+.lens .projectionMini .focusStrip {
+  position: absolute;
+  inset: auto 0 0;
+  text-align: center;
+  color: #b9f3fc;
+  line-height: 1.7;
+  font-size: 13px;
+  background: linear-gradient(0deg, #051a28eb 40%, transparent);
+  padding: 10px 3px 4px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.lens .projectionMini .focusStrip.ready {
+  color: #93fddd;
+  font-weight: 700;
+}
+#app .lightBook {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+#app .lightBook button {
+  font-size: 14px;
+  padding-inline: 5px;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+#app .lightBook button[data-act='dual'] {
+  background: #e3f2f7;
+  color: #004b5e;
+}
+.filmSheet {
+  width: min(678px, calc(100% - 20px));
+}
+.filmDesk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.filmStage {
+  background: #071826;
+  padding: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+#pixelSlide {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10/14;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.filmTools {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.slideList,
+.dyeList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.dyeList {
+  grid-template-columns: repeat(4, 1fr);
+}
+.filmTools button {
+  padding: 4px;
+  min-width: 0;
+  min-height: 38px;
+  line-height: 1.2;
+}
+.slideList button,
+.dyeList button {
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+.slideList button {
+  background: #0a2232;
+}
+.slideList button:enabled:hover,
+.slideList button[aria-pressed='true'] {
+  background: #123a51;
+}
+.slideList button[aria-pressed='true'],
+.dyeList button[aria-pressed='true'] {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #247987;
+}
+.slideList canvas {
+  width: 100%;
+  max-height: 55px;
+  object-fit: contain;
+}
+.dyeList button {
+  color: #214458;
+  background: #e3ebf0;
+}
+.dyeList button[aria-pressed='true'] {
+  background: #143344;
+  color: white;
+}
+.dyeList i {
+  display: block;
+  width: 100%;
+  height: 26px;
+  border-radius: 5px;
+}
+.slideEdit {
+  display: flex;
+  gap: 4px;
+}
+.slideEdit button {
+  flex: 1;
+  font-size: 13px;
+}
+.filmTools p,
+.dyeHint {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+.dyeHint {
+  margin-top: 14px;
+  color: #15484d;
+  background: #eaf4f1;
+  border-radius: 12px;
+  padding: 11px;
+}
+.platePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.platePair figure {
+  margin: 0;
+  border-radius: 15px;
+  background: #102f43;
+  color: white;
+  overflow: hidden;
+}
+.platePair figcaption {
+  font-size: 15px;
+  padding: 10px;
+  background: #0f2a3c;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.plateHead {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 14px;
+  background: #0f2a3c;
+  font-size: 15px;
+  color: #9ae6d5;
+}
+.plateHead canvas {
+  width: 26px;
+  height: auto;
+}
+.platePair figure + figure .plateHead {
+  color: #ffcf76;
+}
+.plateRows {
+  display: grid;
+  gap: 3px;
+  padding-block: 12px 5px;
+  font-variant-numeric: tabular-nums;
+}
+.plateRows > div {
+  display: grid;
+  grid-template-columns: 1fr 100px 1fr;
+  align-items: center;
+  justify-items: center;
+  padding-block: 3px;
+  line-height: 1.3;
+  color: #395368;
+  font-size: 15px;
+  border-radius: 6px;
+}
+.plateRows .differs {
+  color: #094f5c;
+  background: #e2f3ef;
+  font-weight: 700;
+}
+.plateDesk .challenge {
+  background: #fff6de;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #664114;
+  margin-top: 10px;
+  line-height: 1.55;
+}
+.plateDesk p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  #app .lead .lightCmd {
+    flex-direction: column;
+    gap: 6px;
+    align-items: end;
+  }
+  #app .lightCmd button[data-act='shape'] {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+  #app .lightCmd button[data-act='reset'] {
+    width: 34px;
+    min-width: 34px;
+    min-height: 31px;
+  }
+  #app .projectionMini .focusStrip {
+    font-size: 12px;
+    padding-bottom: 1px;
+    background: #061927d6;
+    padding-top: 0;
+  }
+  #app .lightBook button {
+    font-size: 13px;
+  }
+  .filmDesk {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .filmStage {
+    padding: 5px;
+    border-radius: 9px;
+  }
+  .slideList,
+  .dyeList {
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .filmTools h3 {
+    font-size: 14px;
+  }
+  .filmTools {
+    gap: 9px;
+  }
+  .filmTools button {
+    min-height: 34px;
+    padding: 1px;
+  }
+  .dyeList i {
+    height: 24px;
+  }
+  .slideList canvas {
+    max-height: 39px;
+  }
+  .slideEdit button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .filmTools p {
+    grid-column: 1/-1;
+    font-size: 12px;
+  }
+  .dyeHint {
+    font-size: 13px;
+  }
+  .platePair {
+    gap: 6px;
+  }
+  .platePair figcaption {
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 6px 4px;
+  }
+  .plateHead {
+    font-size: 13px;
+    gap: 5px;
+    padding: 6px 9px;
+  }
+  .plateHead canvas {
+    width: 20px;
+  }
+  .plateRows > div {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px), (min-width: 891px) and (max-width: 1140px) {
+  #app .lightBook button {
+    font-size: 13px;
+  }
+  #app .lightBook button .ic {
+    width: 14px;
+  }
+  .slideEdit button .ic {
+    display: none;
+  }
+}
+
+@media (max-height: 570px) and (orientation: landscape) {
+  dialog.filmSheet .dBody {
+    padding: 7px 15px;
+  }
+  .filmDesk {
+    grid-template-columns: max(108px, calc((100dvh - 176px) / 1.4)) minmax(0, 1fr);
+    gap: 15px;
+    align-items: start;
+  }
+  .filmDesk .filmStage {
+    padding: 4px;
+  }
+  .filmDesk .filmTools {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 7px 14px;
+  }
+  .filmTools h3 {
+    font-size: 13px;
+  }
+  .filmTools .slideList,
+  .filmTools .dyeList {
+    gap: 4px;
+    margin-top: 3px;
+  }
+  .filmTools .slideList canvas {
+    height: 32px;
+  }
+  .filmTools button {
+    padding: 1px;
+    min-height: 34px;
+  }
+  .filmTools p,
+  .dyeHint {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .filmTools .slideEdit {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: start;
+  }
+  .dyeHint {
+    margin-top: 1px;
+    padding: 3px 5px;
+  }
+}
