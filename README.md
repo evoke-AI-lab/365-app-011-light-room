@@ -1,67 +1,125 @@
-# 011　光學暗房 / The Projection Room
+# 數據新聞編輯室 · The Chart Desk
 
-調校物距、透鏡和光屏，觀察清晰倒像與遮光效果。用自己的燈片在街景中放映，匯出配樂工程。
+翻閱《數讀日報》一百期，每期八宗。從香港街市到國際賽場，讀圖文報道，蓋章判斷頭條是否有據，再看查核結果和原始資料。
 
-Adjust a lens and screen, investigate partial obstruction, then project an original slide and export a film project.
+Explore 100 illustrated editions of The Data Daily, from Hong Kong markets to international sport. Stamp eight headlines per issue, then check the evidence and sources.
 
-## 使用方法
+標題為課堂自擬的待核實說法。六年資料不足以判斷長期氣候變化。自訂資料須另行查證。
 
-使用 Node.js 24 及 pnpm 10.33.0。獨立模式毋須登入，課堂操作在瀏覽器內完成。離開前請另存所需作品。請先以合成資料試用。
+Classroom headlines are claims to check. Six years do not reveal a long-term climate trend. Verify custom data separately.
+
+## DD365 011 · 2027-01-11 · 蓋章審稿 · Stamp desk
+
+讀圖後只需蓋一個章。圖中的數據支持整句話才選「通過」。說法不符或證據不足應選「退回」。把印章拖到報紙上放手，放到紙外可取消。也可直接按章，讓它自動落印。紙上的章記錄你的決定。答對與否另有提示，圖中以反白標出證據。按「下一宗」繼續。八宗後可只重試錯題、選「下一期」或「重玩本期」。鍵盤可用 Tab 選章，按 Enter 或空白鍵蓋印。
+
+Stamp one decision. PASS requires support for the whole claim. REJECT a contradiction or missing evidence. Drag a stamp onto the paper and release. Release outside to cancel. You can also click or tap the stamp to let it land automatically. Your mark stays on the paper. Check the verdict and the highlighted figures before moving to the next case. After eight cases, retry only the misses, go to the next issue or replay the issue. Tab to a stamp and use Enter or Space.
+
+每宗有 40 至 90 秒，按閱讀量和難度分配。總編在最後 8 秒催稿。倒數歸零便進入補時，仍可蓋章，不會扣分或代答。按金色時鐘可切換不限時，再按可接續倒數。也可用 Tab 選鐘，再按 Enter 或空白鍵。翻到別期、查閱操作教學、開啟對話框、切到深度編輯或暫離分頁時，原題會暫停。切換語言會保留餘秒。已下載的作品保留原題和判斷，不記錄速度。重新匯入後，未完成的題目獲得完整時間。
+
+你蓋章後，總編才回應你的判斷。答對、首次失誤、連錯兩次、連錯三次及改正時的表情各有不同。讀報時請看版別旁的資料時段。報眉印的是課堂版本日期。
+
+試用不限時課堂可開啟 `?timer=off#Check`。八分鐘的棒球活動用 `?edition=78&timer=off#Check`，直接派發第二步用 `?edition=78&timer=off&ddstep=2#Check`。一般「教師備課」產生的學生連結保留標準倒數，學生可按鐘關閉。
+
+Each case starts with 40 to 90 seconds, depending on reading load and difficulty. The chief calls the last eight seconds. At zero you get extra time. You can still stamp, with no automatic verdict or penalty. Press the gold clock to turn off the timer, then press again to resume. You can also Tab to it and press Enter or Space. Browsing issues, opening a guide or dialog, visiting Editor or leaving the tab pauses the case. Switching languages preserves the remaining time. Saved work retains the case and decisions, but no reading speed. Reopening a file gives an unfinished case its full allowance.
+
+Only after a stamp does the chief react to the decision. Watch for a good call, a surprise, two misses, three misses and a comeback. The date at the top identifies the school edition. Look beside the section name for the data period.
+
+Use `?timer=off#Check` for untimed play, `?edition=78&timer=off#Check` for the eight-minute baseball activity, or `?edition=78&timer=off&ddstep=2#Check` for an untimed assignment at step two. Ordinary teacher links keep the default countdown. Pupils can switch it off in the game.
+
+蓋章時可按 Escape 取消。若已設定減少動態，會立即顯示結果。遊戲和三個編輯課題共用作品檔。下載並確認後可重開，繼續同一宗，保留原判、重試進度及編輯稿。開啟舊有三題作品會直接返回編輯桌。匿名題目不含遊戲紀錄。
+
+Press Escape to cancel a drag. Reduced motion shows the verdict immediately. Save and confirm a downloaded work file to resume on the same case, with the original marks, retry progress and editor drafts. Three-topic files open on the editor. Anonymous challenges exclude game progress.
+
+### 百期連載 · 100 editions
+
+按報頭下方的「選期」，從十個級別任選一期。每期八宗，首次閱讀的頭條固定，其餘稿件調換次序。刊目列出初判、改正數和閱讀進度。選期或重玩會保留各期的最初判斷。「再試一次」只會在確認後清除當期的判斷。舊版遊戲以「舊版加刊」保留，與百期統計分開。離開前請下載整份作品，確認已取得檔案。
+
+Choose Issues below the masthead and open any issue in ten levels. Each has eight cases. The lead story is fixed on first reading. The other cases are shuffled. The index keeps first marks and corrections when you switch or replay. Confirming a reset clears only the current issue. Older games stay in a separate extra edition. Save the entire work file before leaving and confirm the download.
+
+第 001 期首宗查核香港天文台總部的酷熱日數。第 003 期比較后海灣與日本的黑臉琵鷺點算結果。第 078 期的棒球戰報比對兩季打擊率。第 100 期回到香港，核算三類學校的問卷回收率。八百宗都以實況資料為本。每頁有時地或資料範圍、短導語、版畫和原表連結。蓋章後讀「解讀」，找出哪些推論超出了資料範圍。查閱外部原表才須連線。見 [DATA.md](DATA.md)。
+
+Issue 001 starts with very hot days at Hong Kong Observatory headquarters. Issue 003 compares black-faced spoonbill counts in Deep Bay and Japan. Issue 078 compares two baseball seasons. Issue 100 checks how many questionnaires came back from three groups of Hong Kong schools. All 800 cases are based on real records. Each illustrated story has a dateline or observation window, a short lead and source links. Read Context after stamping to see how far the evidence goes. Only opening an external source requires a connection. See [DATA.md](DATA.md).
+
+原有百期作品中已開啟的期數，保留當時的題目、模擬標示及判斷。新開的期數使用圖文報道。想閱讀全套新版，請先下載舊作品，再開一份新作。
+
+Editions already opened in an earlier 100-issue file retain their original claims, simulation labels and marks. Editions opened for the first time use the illustrated reports. To read the full new series, download the old work first, then start a fresh copy.
+
+用 `?edition=78#Check` 直接開第 078 期。可用 `?edition=78&ddstep=2#Check` 指定該期為學生任務的起點。學生仍可在報頭選期，已儲存的作品按檔案內進度重開。
+
+Open `?edition=78#Check` to start at issue 078. Use `?edition=78&ddstep=2#Check` for a classroom starting point. Pupils can browse other issues. Opening a saved file restores its own place.
+
+### 深度編輯 · Editor
+
+選「深度編輯」。先擬標題，再投票、改圖、核對原表及修訂。開啟「對照及互評」才交給同伴。對方先選查核重點，再看修訂圖及理由。可用匿名資料另行出題。見 DATA.md。
+
+Open Editor. Draft, vote, check the source table and rewrite. Open Peer review before handing over. A peer selects one check to reveal the revision and reasoning. You can also contribute anonymous figures. See DATA.md.
+
+操作教學在頂列。教師備課提供 5、10、20 分鐘的引導。作品檔保留所有題目的可編輯內容，取消下載後仍須保護未儲存內容。關閉前請先核對檔案。教師只分享題目，沒有即時遙控或收集資料。
+
+### Baseline · 消失的零
+
+香港天文台總部的酷熱日由 2023 年的 54 日減至 2024 年的 52 日。起點為 49 時棒長減少 40%。按「從零開始」比較日數的減幅，試寫一個可刊登的標題。挑戰卡保留起點 49，修訂卡從零開始。作品檔另存初擬標題、同伴的查核選擇及評語。重開作品後，展開「查閱上次互評」即可檢視。
+
+Very hot days at Hong Kong Observatory headquarters fell from 54 in 2023 to 52 in 2024. With the axis at 49, bar length falls by 40%. Select Use zero to compare the change in days, then write a publishable headline. The challenge keeps 49 and the revision uses zero. The work file keeps the first headline, peer choice and notes. Reopen it and expand Read the last review.
+
+### Area · 會膨脹的圓
+
+兩個圓代表訪港旅客人次。看起來超過兩倍，數值呢？ 先用直徑表示，再用面積表示。看兩者的面積比。 用直徑放大兩倍的例子解釋為何面積變為四倍。
+
+Do tourist arrivals double just because a disc looks twice as large? Switch from diameter to area and compare the area ratios. Explain how doubling the diameter quadruples the area.
+
+### Window · 消失的年份
+
+只用兩年的酷熱日數，能否說每年都在減少？ 移動左右邊界，找出可支持和反駁標題的時段。 指出被省略的年份，改寫為資料足以支持的句子。
+
+Can two years show that every year is less hot? Move the time window. Find a supporting interval and a counterexample. Identify the omitted years and narrow the claim.
+
+Node 24, pnpm 10.33.0. Run `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm dev`, or `node scripts/preview.mjs ../review-011` for a local static preview. The source is a candidate. Keep the registered slug until a portal migration has been agreed. See the classroom starter documentation below for platform integration.
+
+## 在本機試教
+
+這個示例毋須 AI 金鑰或登入。使用 Node.js 24 和 pnpm 10。
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build
-pnpm start
+pnpm dev
 ```
 
-本機試用 <http://localhost:3651/>。開發時可使用 `pnpm dev`。修改 `lesson/` 後執行 `pnpm lesson` 並重新載入。`public/work` 是建置結果。
+1. 先開啟[活動](http://localhost:3651/#Baseline)，讀圖後蓋章。選「深度編輯」或開啟[編輯桌](http://localhost:3651/#Editor)，改動圖表後可按「復原」。遊戲的蓋章決定會鎖定。
+2. 開啟[教師備課](http://localhost:3651/?prepare=20#Check)，選 5、10 或 20 分鐘，預覽教案，再投影第二步。
+3. 用獨立視窗開啟[學生任務](http://localhost:3651/?ddstep=2#Check)。學生保留原題並獨立操作。老師翻頁不會改變學生的答案。只有公開可達的網址才適合製作二維碼。
+4. 「檔案」可儲存能繼續編輯的作品。取消下載後離頁仍應有提示。找到檔案後才確認。作答的 PDF 可自行交給老師，在教師頁匯入比較。編輯中的作品不會自動交回。
+5. 示範數據留在本頁。清除、關閉、系統回收分頁或當機有機會遺失未儲存工作。離頁提示不能取代儲存。共用裝置上請妥善處理下載的檔案。
 
-## 365 入口
+The default page, `#Baseline` and `#Check` open Stamp desk. Use `?prepare=20#Check` for the lesson plan and `?ddstep=2#Check` to assign the game. Open `#Editor` for the bar chart activity. Older assigned links with `?ddstep=2#Baseline` still open that activity. `#Area` and `#Window` keep their original topics.
 
-建置和執行時設定同一個 `PORTAL_URL`。入口路徑是 `/light-room`，健康檢查是 `/light-room/api/health`。每次請求由入口簽發身分憑證。請勿把憑證、密鑰或學生資料放入前端。
+## 修改活動
 
-```sh
-PORTAL_URL=https://example.invalid pnpm build
-PORTAL_URL=https://example.invalid pnpm start
-```
+- `365.json` 的 `slug` 及 `lesson/release.json` 的 `key` 和 `slug` 是已登記的入口。`workKey` 識別作品和課堂回應，請保留原值。`day` 只顯示日序，並不控制發布時間。
+- 在 `lib/i18n.ts` 設定題目、教師提示、三種課時和介面用字。保留穩定的題號。變更題意時建立新題號及相容規則。
+- 在 `lesson/profile.mjs` 設計操作、資料驗證、觀察摘要及呈現。在 `lesson/drawing.mjs` 和 `lesson/activity.css` 調整插圖及排版。保留不需拖曳的操作。
+- `app/profile.test.ts` 要測試學科規則。`app/classroom.test.ts` 保護登入、作品、分享與師生介面。只從受信任、驗證過的結構產生圖像，匯入內容不可當作 HTML。
+- 以 `pnpm test`、`pnpm build` 和 `PORTAL_URL=https://example.invalid pnpm build` 檢查兩種模式。另在真實裝置檢查觸控、鍵盤、讀屏、實際印刷及登入後的任務。審閱前不要啟用部署。
 
-本專案的 [GitHub 原始碼](https://github.com/evoke-AI-lab/365-app-011-light-room) 與 `365.json` 的 `repoUrl` 相同。私人儲存庫只供獲授權成員使用。正式上架前須另行核對公開存取、素材授權、試教結果及入口設定。登記後保留原有 slug。詳見 [原始範本說明](TEMPLATE.md)。
+## Try a lesson locally
 
-## Development
+This example needs Node.js 24 and pnpm 10. It needs no AI key or sign-in. Run the three commands above.
 
-Use Node.js 24 and pnpm 10.33.0. The first command block builds a standalone app with no login. Open the localhost link above. The second builds a portal app. Replace the example host at both build and run time. The portal signs each request. Identity credentials never belong in the browser. Health checks are on the app path followed by `/api/health`.
+1. Change one property in the [activity](http://localhost:3651/#Baseline), undo, and try the [other preset](http://localhost:3651/#Area).
+2. In the [teacher view](http://localhost:3651/?prepare=20#Check), select 5, 10 or 20 minutes. Check the plan and project step two.
+3. Open the [student task](http://localhost:3651/?ddstep=2#Check) in another window. A task stays on its assigned step. Only reachable hosts offer a scannable link.
+4. Files saves editable work. Cancel a download and check that leaving still prompts. Confirm only after finding the file. The student can return a separate response PDF for the teacher to import. No automatic collection or remote screen control takes place.
+5. Save before leaving or handing over a shared device. A closed or evicted tab can lose unsaved work. Take care of downloaded files.
 
-The language of the portal navigation follows the signed-in user or browser. The classroom activities use written Traditional Chinese and retain their original language examples. Use synthetic data for testing. Save work explicitly before closing the tab.
+## Extend the example
 
-The learning activities are source modules, mounted directly on this Next.js page. Edit the entries below, run `pnpm lesson` and reload during development. Do not edit `public/work`. Keep the registered slug fixed. Check public access to `repoUrl` before portal registration. Clear media separately before redistribution.
+Keep the registered `slug` and `key` stable. In `lesson/release.json`, `workKey` identifies saved work and responses. The display day does not schedule publication. Edit `lib/i18n.ts` for prompts and coaching. Preserve task codes or migrate older work. Change `lesson/profile.mjs` for interactions, validation and evidence. Keep imported content out of HTML. Update the drawing, CSS and `app/profile.test.ts` together. Preserve the common guard and classroom tests.
 
-- `main` → `lesson/room/main-boot.mjs` → `lesson/week-two/src/lens.js`
+Check `pnpm test`, `pnpm build` and `PORTAL_URL=https://example.invalid pnpm build`. Also test touch, keyboard, screen readers, printing and a real signed-in handoff before release. Keep deployment disabled pending review.
 
-## Source
+## DD365 011 · 入口與作品檔 / Portal and project files
 
-[https://github.com/evoke-AI-lab/365-app-template](https://github.com/evoke-AI-lab/365-app-template/tree/1ac2d7291f291a170032b360b342a7d3626c49c7) · 1ac2d7291f291a170032b360b342a7d3626c49c7
+入口沿用 `/light-room`。作品檔及課堂回應沿用 `chart-desk` 識別碼，試玩版的作品可以繼續使用。
 
-MIT 適用於程式碼。第三方程式、標誌、示例錄音、圖像和教材各有授權範圍。 / Code is MIT. Separate rights apply to third-party code, logos, sample recordings, artwork and classroom materials.
-
-## 在課堂試用
-
-<img src="lesson/resources/app-icon.svg" width="48" height="48" alt="">  [課堂畫面 / Activity preview](catalogue/preview.webp)
-
-1. 換上渡輪燈片。開啟「教學」，選擇時間及提問，投影一條問題。結束投影後檢查剛才的操作是否保留。
-2. 「派題」只分享預設的活動和步驟。在同一裝置試用時可以列印任務紙。連結沿用入口的登入要求。
-3. 學生在「檔案」另存 `.dd365card`。這是三欄短答，作品本身須使用原有儲存或匯出方式。經學校原有渠道收回檔案後，在「看回應」開啟同一活動的學習卡，最多 50 張。
-
-教師桌和活動共用分頁，沒有獨立權限。只分享題目視窗。使用同頁投影時，先停止分享螢幕再返回回應。完成後清除回應、關閉分頁，並按校方指引處理已下載的檔案。
-
-「暗房中的透鏡和光錐」是本作圖示。`lesson/mark.svg` 用於分頁，`catalogue/icon.png` 供目錄裁切。合併並公開後才可測試 `365.json` 的圖片網址。已登記作品須在入口另行核對圖示設定。修改提問請編輯 `lib/i18n.ts`，學科按鈕對應見 `lesson/room/routes.mjs`。
-
-## Classroom check
-
-1. Fix the slide and move the lens until the image is sharp. Then cover half the lens. Open Teach, pick a duration and project a prompt. Return to the activity and check that the last change is still there.
-2. Assign shares the preset and the step only. Print a task sheet for a local trial. Portal links keep the existing sign-in requirements.
-3. In Files, save a `.dd365card` separately from any native project or export. Collect the three short answers through the school's existing channel. Review opens up to 50 cards for the same activity and view.
-
-The desk shares this tab with the learner and has no role gate. Share only the question window. Stop screen sharing before returning to responses. Clear responses, close the tab and handle downloaded files according to the school's policy.
-
-The compact tab icon is `lesson/mark.svg`. The directory crops `catalogue/icon.png`. Check the image URLs in `365.json` after the reviewed branch is merged and public. For existing listings, verify the portal's own image fields too. Edit prompts in `lib/i18n.ts` and subject bindings in `lesson/room/routes.mjs`. The language control applies to the shared tools and supported lesson screens.
+The registered route stays at `/light-room`. Projects and classroom responses keep the `chart-desk` identifier from the preview.
