@@ -65,7 +65,7 @@ export function settle(paper,placement){
  }
 }
 
-export function printing({game,tool,imprint,t,canStart,accept}){
+export function printing({game,tool,imprint,t,canStart,accept,impact}){
  const paper=game.querySelector('.press-paper')
  if(!paper||!game.querySelector('.press-pads'))return
  const abort=new AbortController()
@@ -124,7 +124,7 @@ export function printing({game,tool,imprint,t,canStart,accept}){
  }
  function finish(a,result){
   if(!game.isConnected||!canStart())return cancel()
-  play=null;tidy();accept(+a.pass,result)
+  play=null;tidy();accept(+a.pass,result,!a.struck)
  }
  function print(button,moved){
   if(play||hand||button.disabled||!canStart())return
@@ -134,7 +134,7 @@ export function printing({game,tool,imprint,t,canStart,accept}){
   const width=clamp(rect.width*.21,76,133)
   const dock={...plate(paper,spot,width,imprint(pass)),width}
   // Tap, click and keyboard use the same commit and mark as a drag.
-  if(reduced.matches){tidy();accept(+pass,dock);return}
+  if(reduced.matches){tidy();accept(+pass,dock,true);return}
   const a=moved?moved.art:lift(button)
   play=a
   const origin=a.pose||{...a.start,k:1,angle:0}
@@ -173,6 +173,10 @@ export function printing({game,tool,imprint,t,canStart,accept}){
     if(!stamp.isConnected){
      layer.prepend(stamp);layer.append(pop)
      paper.classList.add('touched')
+     // Exactly one mechanical stroke, keyed only to the tool. A drag or
+     // flight cancelled before this frame makes no sound and no decision.
+     a.struck=true
+     impact?.(pass)
     }
     // The sole compresses at contact; the ink stays on the paper as the tool
     // rebounds. It then slides off any figures into the nearest margin.

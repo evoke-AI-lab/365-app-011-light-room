@@ -1,3 +1,4 @@
+import {newsroomSound,threshold} from './sound.mjs'
 import {chiefWords} from '../lib/i18n.ts'
 import {chief} from './chief.mjs'
 import {shiftClock,watchShift,expression} from './deadline.mjs'
@@ -41,17 +42,17 @@ function mascot(){
  </svg>`
 }
 
-// Contrasting enamel handles, chrome rings and a bevelled rubber sole.
+// Black and ivory Bakelite handles, nickel collars and a bevelled rubber sole.
 // Each stamp is a single native button; its label remains ordinary HTML text.
 function hardware(pass,flying=false){
- const key=(pass?'jade':'cinnabar')+(flying?'Air':'')
- const [dark,mid,light,bright]=pass?['#002e23','#087352','#40c295','#dbfff1']:['#601808','#bd3824','#ff8054','#fff2da']
+ const key=(pass?'carbon':'bone')+(flying?'Air':'')
+ const [dark,mid,light,bright]=pass?['#080808','#232323','#6c6c6c','#fcfcfc']:['#777','#ccc','#eee','#fff']
  return `<svg class="press-tool" aria-hidden="true" viewBox="0 0 190 196" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <linearGradient id="${key}grip"><stop stop-color="${dark}"/><stop offset=".13" stop-color="${mid}"/><stop offset=".32" stop-color="${light}"/><stop offset=".43" stop-color="${mid}"/><stop offset=".84" stop-color="${dark}"/><stop offset="1" stop-color="${mid}"/></linearGradient>
   <radialGradient id="${key}knob" cx="32%" cy="19%" r="85%"><stop stop-color="${bright}"/><stop offset=".18" stop-color="${light}"/><stop offset=".53" stop-color="${mid}"/><stop offset=".86" stop-color="${dark}"/><stop offset="1" stop-color="${mid}"/></radialGradient>
   <linearGradient id="${key}lip" x2="0" y2="100%"><stop stop-color="${light}"/><stop offset=".35" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
-  <linearGradient id="${key}brass"><stop stop-color="#4a3020"/><stop offset=".2" stop-color="#b99453"/><stop offset=".33" stop-color="#fff"/><stop offset=".6" stop-color="#cd9b4e"/><stop offset=".9" stop-color="#47311c"/><stop offset="1" stop-color="#eed99d"/></linearGradient>
+  <linearGradient id="${key}brass"><stop stop-color="#0a0a0a"/><stop offset=".2" stop-color="#aaa"/><stop offset=".33" stop-color="#fff"/><stop offset=".6" stop-color="#999"/><stop offset=".9" stop-color="#080808"/><stop offset="1" stop-color="#eee"/></linearGradient>
  </defs>
  <path d="M5 157 13 180H177L185 157" fill="#fff" stroke="#111" stroke-width="3"/>
  <ellipse cx="95" cy="184" rx="92" ry="10" fill="#000" opacity=".24"/>
@@ -69,8 +70,10 @@ function hardware(pass,flying=false){
  <path d="M15 181h160" stroke="#eee" stroke-width="1.3" stroke-dasharray="2 2"/>
  <rect x="68" y="62" width="54" height="6" rx="3" fill="url(#${key}grip)" stroke="${dark}"/>
  <rect x="4" y="116" width="182" height="59" rx="8" fill="url(#${key}lip)" stroke="#111" stroke-width="2.5"/>
- <rect x="10" y="121" width="170" height="48" rx="5" fill="${pass?'#fff6db':'#961f10'}" stroke="${pass?'#064838':'#fff3cf'}" stroke-width="2"/>
- <circle cx="18" cy="145" r="2.5" fill="#caab6c"/><circle cx="172" cy="145" r="2.5" fill="#caab6c"/>
+ <rect x="10" y="121" width="170" height="48" rx="5" fill="${pass?'#0b0b0b':'#fff'}" stroke="${pass?'#fff':'#111'}" stroke-width="2"/>
+ <path d="M13 117H177M15 173H175" stroke="#111" stroke-width="1.75" stroke-dasharray="1.4 2.7"/>
+ <path d="M57 42Q94 83 132 42M61 49Q95 79 128 49" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="1 3"/>
+ <circle cx="18" cy="145" r="2.5" fill="#888"/><circle cx="172" cy="145" r="2.5" fill="#888"/>
  </svg>`
 }
 
@@ -81,6 +84,15 @@ export function pressDesk(c){
  let ready=0,timer,printer,clearPlacement,watch
  const clock=shiftClock(typeof location!=='undefined'&&new URLSearchParams(location.search).get('timer')==='off')
  const word=k=>t(...chiefWords[k])
+ const audio=newsroomSound()
+ const soundIcon=mode=>{
+  const line=mode==='voice'?'M16 7Q21 12 16 17M19 4Q27 12 19 20':mode==='impact'?'M15 15H23V19H15ZM17 9H21L20 13H18Z':'M16 9L22 15M16 15L22 9'
+  return `<svg aria-hidden="true" viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor"/><path d="${line}"/></svg><span>${word(mode)}</span>`
+ }
+ function volume(){
+  const mode=audio.mode(),hint=e(word(mode+'Hint'))
+  return `<button type="button" data-a="sound" data-mode="${mode}" class="press-sound" title="${hint}" aria-label="${hint}">${soundIcon(mode)}</button>`
+ }
  const seconds=v=>v===null?'∞':number(Math.floor(v/60))+':'+number(v%60)
  const quote=(face,run)=>face==='streak'?t('連中 '+run+' 宗！',run+' in a row!'):word(face)
  function booth(g){
@@ -103,7 +115,7 @@ export function pressDesk(c){
   const stage=game.querySelector('.chief-stage'),dial=stage.querySelector('.chief-clock')
   if(!dial)return
   const read=dial.querySelector('.chief-digits'),caption=dial.querySelector('.chief-switch'),talk=stage.querySelector('h2')
-  let last=null
+  let last=null,previous=null
   const show=(value,idle)=>{
    const key=value+'/'+idle
    if(key===last)return
@@ -116,6 +128,10 @@ export function pressDesk(c){
     dial.title=tip;dial.setAttribute('aria-label',tip);dial.setAttribute('aria-pressed',String(!free))
     stage.dataset.timed=String(!free)
    }
+   const crossed=threshold(previous,value)
+   previous=value
+   if(!idle&&crossed)audio.say(crossed)
+   if(free)audio.hush()
    stage.dataset.face=face
    stage.dataset.paused=String(!free&&idle)
    change(read,seconds(value))
@@ -130,7 +146,7 @@ export function pressDesk(c){
    <span class="press-pad-letter">${pass?t('PASS · 有數據支持','Supported'):t('REJECT · 不符或證據不足','False or unproven')}</span>
  </button>`
  const imprint=(pass,name="press-ink")=>`<span class="${name} ${tone(pass)}" aria-label="${t('你的印章','Your stamp')} · ${label(pass)}">${inkIcon(pass)}${label(pass)}</span>`
- const masthead=()=>c.en()?'<strong class="press-logotype"><i>The</i> Data Daily</strong>':'<strong class="press-logotype">數讀日報</strong>'
+ const masthead=()=>'<strong class="press-logotype"><i>The</i> Data Daily</strong>'
  const folio=g=>issueLine(g,t,e)
  const editor=()=>c.assigned?'':b('editor',c.icon('table',17)+t('深度編輯','Editor')+c.icon('next',15),'flat press-editor')
  const gameBusy=()=>!!area.querySelector('.press-game[data-printing]')
@@ -140,7 +156,7 @@ export function pressDesk(c){
   return `<div class="press-count">
    <strong>${g.first.length?t('重試','Retry'):t('審稿','Case')} <em>${number(Math.min(g.at+1,n))}</em> / ${number(n)}</strong>
    <div class="press-track" aria-hidden="true">${g.queue.map((_,i)=>'<span class="'+(g.picks.length>i?correct(g,i)?'hit':'miss':i===g.at?'now':'')+'">'+(i>=g.picks.length?'':correct(g,i)?'✓':'×')+'</span>').join('')}</div>
-   <span class="press-score">${t('答對','Correct')} <b>${score(g)}</b></span></div>`
+   <span class="press-score">${t('答對','Correct')} <b>${score(g)}</b></span>${volume()}</div>`
  }
  function paper(g){
   const item=current(g),[draft,i]=item.level?[]:figure(item.plot),travel=i===1
@@ -154,7 +170,7 @@ export function pressDesk(c){
   return `<article class="cd-page press-paper${story?' dispatch dispatch-'+story.section+' art-'+story.art+(item.style?' page-'+item.style:''):''}">
    <div class="press-spine" aria-hidden="true"></div><div class="cd-name press-mast">
     <div class="press-city">${mascot()}<b>A${g.queue[g.at]+1}</b></div>
-    <div class="press-brand">${masthead()}<div class="press-edition-date"><b>${word('issue')} · ${word('paper')}</b> <time datetime="2027-01-11">${word('date')}</time></div></div>
+    <div class="press-brand">${masthead()}<div class="press-edition-date"><b>數讀日報</b><i>${word('issue')} · ${word('paper')}</i> <time datetime="2027-01-11">${word('date')}</time></div></div>
     <div class="press-impression">${decided?imprint(g.picks[g.at]):'<span class="press-waiting">'+t('待核稿','TO CHECK')+'</span>'}</div>
    </div>
    ${folio(g)}
@@ -203,7 +219,7 @@ export function pressDesk(c){
   const count=(g.first.length?t('重試答對 ','Retry '):t('答對 ','Correct '))+score(g)+' / '+g.queue.length
   const ordered=g.deck.map((_,i)=>i).filter(i=>!errors.includes(i))
   return `<article class="cd-page press-report">
-    <div class="cd-name press-mast">${mascot()}${masthead()}<span>${t('審稿紀錄','REPORT')}</span></div>
+    <div class="cd-name press-mast">${volume()}${masthead()}<span>${t('審稿紀錄','REPORT')}</span></div>
     ${folio(g)}<div class="press-final">${booth(g)}
      <h1 tabindex="-1">${complete?t('全數核對正確','All cases cleared'):t('還有 '+errors.length+' 宗要再核對',errors.length+(errors.length===1?' case to review':' cases to review'))}</h1>
      <p>${initial+count}</p>
@@ -226,6 +242,7 @@ export function pressDesk(c){
   focus?.focus({preventScroll:true})
   if(!checked(next))window.scrollTo(0,0)
   else if(focus?.getBoundingClientRect().bottom>innerHeight)focus.scrollIntoView({block:'nearest'})
+  return true
  }
  return {
   enter(i,how){if(how==='open')clock.reset();else if(i===3&&how==='reset')clock.reset(issueOf(get()))},
@@ -235,6 +252,7 @@ export function pressDesk(c){
     '<div class="press-grid">'+progress(g)+paper(g)+controls(g)+'</div>'}<div class="press-foot">${editor()}</div></div>`
   },
   before(){
+   audio.detach()
    watch?.stop();watch=null
    clearTimeout(timer)
    printer?.destroy();printer=null
@@ -243,20 +261,33 @@ export function pressDesk(c){
   mount(){
    const game=area.querySelector('.press-game'),revision=c.rev()
    const canStart=()=>c.still(revision,3)&&performance.now()>=ready
-   const accept=(choice,placement)=>{
+   audio.attach(game)
+   const accept=(choice,placement,instant)=>{
     if(!canStart())return
     const g=get(),next=mark(g,choice)
-    if(next!==g)update(next,placement)
+    if(next===g||!update(next,placement))return
+    if(instant)audio.impact(choice)
+    audio.say(expression(next,null).face,choice,instant)
    }
    watchCase(game,get())
-   printer=printing({game,tool,imprint,t,canStart,accept})
-   const buttons=[...game.querySelectorAll('button:not(.press-editor)')]
+   printer=printing({game,tool,imprint,t,canStart,accept,impact:audio.impact})
+   const buttons=[...game.querySelectorAll('button:not(.press-editor,.press-sound)')]
    const delay=ready-performance.now()
    if(delay<=0)return
    for(const btn of buttons)btn.disabled=true
    timer=setTimeout(()=>{for(const btn of buttons)btn.disabled=false},Math.ceil(delay))
   },
   action(op,v,event){
+   if(op==='sound'){
+    const el=event.target.closest('.press-sound')
+    if(!el||gameBusy())return
+    audio.cycle(event)
+    const mode=audio.mode()
+    el.dataset.mode=mode;el.title=word(mode+'Hint')
+    el.setAttribute('aria-label',el.title)
+    el.innerHTML=soundIcon(mode)
+    return
+   }
    if(op==='editor'){c.switchTo(0);window.scrollTo(0,0);return}
    if(event.detail>1||performance.now()<ready)return
    if(op==='pace'&&!gameBusy()&&watch){clock.toggle(performance.now());watch.sync();return}
@@ -273,7 +304,7 @@ export function pressDesk(c){
     return
    }
    const next=op==='next-case'?advance(g):op==='retry-misses'?retry(g):op==='new-round'?replay(g):g
-   if(next!==g)update(next)
+   if(next!==g&&update(next)&&op==='next-case'&&done(next))audio.say(expression(next,null).face)
   },
   reading(g){
    if(done(g))return t('本輪答對 ','Score ')+score(g)+' / '+g.queue.length

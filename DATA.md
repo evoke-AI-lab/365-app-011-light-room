@@ -182,3 +182,13 @@ Check the two calculations side by side. White lines mark bar lengths, and dashe
 My data starts with a fictional recycling example. Choose a chart type and enter anonymous totals, topic, unit and source. Line charts space rows equally in the order entered. Check that adjacent periods have equal duration. Download the complete chart as a PNG or create a challenge. An assigned task keeps its own chart type.
 
 Source data and Peer review both offer an editable challenge. A partner opens it in Files. It contains only this dataset and the original prompt. Votes, evidence choices, writing, peer notes and other topics stay behind. Save and verify the full work file separately to keep all edits. Writing prompts match a few numbers and common claims. Have a human check the wording, inference and source.
+
+## 夜班錄音室 · Night desk recordings
+
+《數讀日報》的黑白總編、百葉窗、轉盤電話、圖案、印章和分層動畫均為本作品原創。課堂版日期為 2027 年 1 月 11 日，八十年代報館風格不代表資料的時段。報道各自標示資料範圍。遊戲內不會合成語音、讀取咪高峰或呼叫語音服務。聲音選擇只在本次開啟期間生效，作品檔案不記錄音量或個人聲音。
+
+The illustrated editor, blinds, rotary phone, print effects, stamps and animation are original. The 1980s newsroom is a visual setting. The edition is dated 11 January 2027 and each story gives the dates of its records. All clips ship with the lesson. The game uses no microphone, speech service or model. Sound preferences last for this session only and do not enter student files.
+
+製作時以本機快取的 [Canto-TTS-Nano](https://huggingface.co/typangaa/canto-tts-nano) 自生預設聲線朗讀十一句原創粵語對白，再剪輯、調整節奏與音色，加入短室內回聲。來源模型版本為 fe17418a293d9be85685ddf750b0cfef9c88abb4，模型說明列明 Apache 2.0 及預設語音的自生方式。沒有採用真人參考錄音。兩款印章的撞擊、橡膠回彈和機械餘震均由波形及短促噪聲合成。沒有使用音樂。
+
+The eleven original Cantonese lines use the cached Canto-TTS-Nano checkpoint above. Its Apache 2.0 model card documents its own self-generated default voice. No reference recording of a person was used. Direction, editing, timing, timbre, short room reflections and the two mechanical stamp sounds were made locally. No model weights, library code or music ship in the audio. The game expands the embedded 16 kHz mono clips in `lesson/reels.mjs`. Each mouth track is sampled at 16 poses per second. Reduced motion keeps the still reaction and audio.

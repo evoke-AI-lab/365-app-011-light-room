@@ -39,6 +39,6 @@ tasks:[
 "八宗審稿紀錄及一項能支持判斷的圖中證據。|Eight decisions and one piece of chart evidence for a verdict.",
 "圖中的數字支持這一句嗎？沒有足夠資料也應退回。|Does the chart support this exact claim? Reject it if the evidence is insufficient.",
 "比較你的印章和正確判斷。哪一個數字或單位能解釋差異？|Compare your stamp with the verdict. Which figure or unit explains the difference?",
-"第 001 期首宗從 40 秒倒數。按鐘可改為不限時。拖章到報紙上，放到紙外可取消，也可直接按章。核對數字和單位。|Issue 001 opens with 40 seconds. Tap the clock for no time limit. Drag to the paper or tap a stamp. Drop outside to cancel. Check both figures and the unit.",
+"第 001 期首宗從 40 秒倒數。按鐘可改為不限時，按喇叭可切換粵語、印章或靜音。拖章到報紙上，放到紙外可取消，也可直接按章。核對數字和單位。|Issue 001 opens with 40 seconds. The clock turns off the limit. The speaker cycles through Cantonese voice, stamps only and mute. Drag to the paper or tap a stamp. Drop outside to cancel. Check both figures and the unit.",
 "第 001 期開啟「深度編輯」，把起點由 49 改到零並製作兩張新聞卡。進階可選第 078 期，按鐘改為不限時。先比較兩季打擊率，再以安打總數除以正式打數總和。|In issue 001 open Editor. Change 49 to zero and produce two news cards. For issue 078, turn off the clock. Compare each season’s batting averages before pooling hits and at-bats."]
 ]}
