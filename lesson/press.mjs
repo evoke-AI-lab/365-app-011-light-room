@@ -84,7 +84,7 @@ export function pressDesk(c){
  let ready=0,timer,printer,clearPlacement,watch
  const clock=shiftClock(typeof location!=='undefined'&&new URLSearchParams(location.search).get('timer')==='off')
  const word=k=>t(...chiefWords[k])
- const audio=newsroomSound()
+ const audio=newsroomSound(c.en)
  const soundIcon=mode=>{
   const line=mode==='voice'?'M16 7Q21 12 16 17M19 4Q27 12 19 20':mode==='impact'?'M15 15H23V19H15ZM17 9H21L20 13H18Z':'M16 9L22 15M16 15L22 9'
   return `<svg aria-hidden="true" viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor"/><path d="${line}"/></svg><span>${word(mode)}</span>`

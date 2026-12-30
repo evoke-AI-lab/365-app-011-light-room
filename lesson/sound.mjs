@@ -1,4 +1,5 @@
 import { reels } from './reels.mjs'
+import { englishReels } from './english-reels.mjs'
 
 // Preserve the original companded impacts and the 24 kHz voice masters.
 // Expand each clip once, on demand. No network or installed voice is needed.
@@ -18,6 +19,10 @@ export function unpack(pcm,rate=16000){
 
 const modes=['voice','impact','silent']
 const effect=k=>k==='pass'||k==='reject'
+// The stamps are shared. A language change must never reuse a voice from another cast.
+export function recording(key,english){
+ return (english&&!effect(key)?englishReels:reels)[key]
+}
 export function cue(face,pass){
  if(face==='win'&&pass)return 'press'
  return Object.hasOwn(reels,face)&&!effect(face)&&face!=='press'?face:null
@@ -30,7 +35,7 @@ export function threshold(before,after){
 // One context for this desk, opened only by a gesture. There are no speech
 // services, microphones or persisted listening settings. Marking a case
 // never waits for playback and works unchanged where audio is unavailable.
-export function newsroomSound(){
+export function newsroomSound(inEnglish=()=>false){
  let ctx,mode=0,root,cut,observer,active=new Set()
  const buffers=new Map()
  const covered=()=>!root?.isConnected||document.hidden||
@@ -57,15 +62,16 @@ export function newsroomSound(){
   if(ctx.state==='suspended'&&!navigator.userActivation?.isActive)return
   try{
    stop(false)
-   const clip=reels[key]
-   if(!buffers.has(key)){
+   const clip=recording(key,inEnglish())
+   if(!clip)return
+   if(!buffers.has(clip)){
     const samples=unpack(clip.pcm,clip.rate)
     const b=ctx.createBuffer(1,samples.length,clip.rate)
     b.getChannelData(0).set(samples)
-    buffers.set(key,b)
+    buffers.set(clip,b)
    }
    const source=ctx.createBufferSource(),level=ctx.createGain()
-   source.buffer=buffers.get(key)
+   source.buffer=buffers.get(clip)
    level.gain.value=effect(key)?.87:.79
    source.connect(level).connect(ctx.destination)
    const stage=root.querySelector('.chief-stage')
@@ -86,7 +92,7 @@ export function newsroomSound(){
    if(!clip.mouth||!stage||matchMedia('(prefers-reduced-motion: reduce)').matches)return
    const speak=()=>{
     if(!alive)return
-    if(!stage.isConnected||document.hidden)return end(true)
+    if(!stage.isConnected||document.hidden||clip!==recording(key,inEnglish()))return end(true)
     const i=Math.floor((ctx.currentTime-start)*16),shape=clip.mouth[i]
     if(shape&&shape!==stage.dataset.viseme)stage.dataset.viseme=shape
     if(i<clip.mouth.length)frame=requestAnimationFrame(speak)

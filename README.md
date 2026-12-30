@@ -14,7 +14,7 @@ Classroom headlines are claims to check. Six years do not reveal a long-term cli
 
 Stamp one decision. PASS requires support for the whole claim. REJECT a contradiction or missing evidence. Drag a stamp onto the paper and release. Release outside to cancel. You can also click or tap the stamp to let it land automatically. Your mark stays on the paper. Check the verdict and the highlighted figures before moving to the next case. After eight cases, retry only the misses, go to the next issue or replay the issue. Tab to a stamp and use Enter or Space.
 
-打開黑白《數讀日報》，先看頭條，再查圖表。黑底白剔是「通過」，白底黑叉是「退回」。兩種印章的落印聲不同。右上角的喇叭可依次切換「粵語」「印章」「靜音」，也可用 Tab 和 Enter 操作。繁中及英文介面均播放粵語。第一個動作前不會自動播放。總編只會在你決定後評論對錯，催稿和補時不會提示答案。失去焦點、翻頁或開啟對話框便停止播放。課堂可選靜音，所有判斷和數字仍會以文字顯示。
+打開黑白《數讀日報》，先看頭條，再查圖表。黑底白剔是「通過」，白底黑叉是「退回」。兩種印章的落印聲不同。右上角的喇叭可依次切換「粵語」「印章」「靜音」，也可用 Tab 和 Enter 操作。總編在繁中版說粵語，在英文版以另一把聲線說英語。切換語言後，當前對白會停下，下一次回應會使用新語言。第一個動作前不會自動播放。總編只會在你決定後評論對錯，催稿和補時不會提示答案。失去焦點、翻頁或開啟對話框便停止播放。課堂可選靜音，所有判斷和數字仍會以文字顯示。
 
 每宗有 40 至 90 秒，按閱讀量和難度分配。總編在最後 8 秒催稿。倒數歸零便進入補時，仍可蓋章，不會扣分或代答。按時鐘可切換不限時，再按可接續倒數。也可用 Tab 選鐘，再按 Enter 或空白鍵。翻到別期、查閱操作教學、開啟對話框、切到深度編輯或暫離分頁時，原題會暫停。切換語言會保留餘秒。已下載的作品保留原題和判斷，不記錄速度。重新匯入後，未完成的題目獲得完整時間。
 
@@ -22,7 +22,7 @@ Stamp one decision. PASS requires support for the whole claim. REJECT a contradi
 
 試用不限時課堂可開啟 `?timer=off#Check`。八分鐘的棒球活動用 `?edition=78&timer=off#Check`，直接派發第二步用 `?edition=78&timer=off&ddstep=2#Check`。一般「教師備課」產生的學生連結保留標準倒數，學生可按鐘關閉。
 
-Read the headline and check the figures. The black ✓ PASS stamp and white × REJECT stamp sound different on contact. The speaker cycles through Voice, Stamp and Mute. Use Tab and Enter if you prefer. Both interfaces play Cantonese. Nothing plays before your first interaction. The chief reacts to your verdict only after you stamp. Deadline and extra-time calls give no clues. Leaving the page, opening a dialog or moving on stops playback. All verdicts and evidence are readable with the sound off.
+Read the headline and check the figures. The black ✓ PASS stamp and white × REJECT stamp sound different on contact. The speaker cycles through Voice, Stamp and Mute. Use Tab and Enter if you prefer. The chief speaks English in this edition and Cantonese in the Chinese edition, with a different voice for each. Switching languages stops the current line and changes the voice for the next reaction. Nothing plays before your first interaction. The chief reacts to your verdict only after you stamp. Deadline and extra-time calls give no clues. Leaving the page, opening a dialog or moving on stops playback. All verdicts and evidence are readable with the sound off.
 
 Each case starts with 40 to 90 seconds, depending on reading load and difficulty. The chief calls the last eight seconds. At zero you get extra time. You can still stamp, with no automatic verdict or penalty. Press the clock to turn off the timer, then press again to resume. You can also Tab to it and press Enter or Space. Browsing issues, opening a guide or dialog, visiting Editor or leaving the tab pauses the case. Switching languages preserves the remaining time. Saved work retains the case and decisions, but no reading speed. Reopening a file gives an unfinished case its full allowance.
 
@@ -130,6 +130,6 @@ The registered route stays at `/light-room`. Projects and classroom responses ke
 
 ## 音訊來源 / Audio credits
 
-[音訊及來源說明](DATA.md)列出總編的十一句粵語對白和兩個印章音效。配音以 ElevenLabs 製作，兩種語言版本均在本機播放。[服務條款](https://elevenlabs.io/terms-of-use)及聲庫使用條件另行適用。程式的 MIT 授權不涵蓋第三方聲庫。
+[音訊及來源說明](DATA.md)列出總編的粵語及英語對白各十一句和兩個印章音效。配音以 ElevenLabs 製作，兩種語言版本均在本機播放。[服務條款](https://elevenlabs.io/terms-of-use)及聲庫使用條件另行適用。程式的 MIT 授權不涵蓋第三方聲庫。
 
-[Audio and data credits](DATA.md) cover the eleven Cantonese lines and two stamp effects. Both language editions play the finished ElevenLabs dialogue locally. The [service terms](https://elevenlabs.io/terms-of-use) and applicable voice library conditions apply separately. The code's MIT licence does not extend to the third-party voice library.
+[Audio and data credits](DATA.md) cover eleven Cantonese lines, eleven English lines and two stamp effects. Both language editions play the finished ElevenLabs dialogue locally. The [service terms](https://elevenlabs.io/terms-of-use) and applicable voice library conditions apply separately. The code's MIT licence does not extend to the third-party voice library.

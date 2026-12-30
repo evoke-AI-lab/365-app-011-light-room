@@ -90,3 +90,57 @@ test('the chief is a head-and-shoulders portrait with unobstructed facial layers
   expect(stylesheet).toContain('.chief-head .chief-mouth .ed-'+shape)
  }
 })
+
+test('each reaction selects a distinct, self-contained recording for the current language',async()=>{
+ const {recording,unpack}=await import(speech)
+ const {reels}=await import(clips)
+ const other='../lesson/english-reels.mjs'
+ const {englishReels}=await import(other)
+ const lines=['finish','hot','hurry','miss','overtime','press','rage','rally','review','streak','win']
+ expect(Object.keys(englishReels).sort()).toEqual(lines)
+ const masters=new Set<string>()
+ for(const key of lines){
+  const zh=recording(key,false),en=recording(key,true)
+  expect(zh).toBe(reels[key])
+  expect(en).toBe(englishReels[key])
+  expect(en.mouth).not.toBe(zh.mouth)
+  expect(en.rate).toBe(24000)
+  expect(en.mouth).toMatch(/^[0-5]+$/)
+  const samples=unpack(en.pcm,en.rate)
+  expect(samples.length).toBeGreaterThan(12000)
+  expect(samples.length).toBeLessThan(120000)
+  expect(en.mouth.length).toBe(Math.ceil(samples.length/1500))
+  expect(new Set(en.mouth).size).toBeGreaterThanOrEqual(4)
+  const peak=samples.reduce((m:number,n:number)=>Math.max(m,Math.abs(n)),0)
+  expect(peak).toBeGreaterThan(.5)
+  expect(peak).toBeLessThan(1)
+  masters.add(zh.pcm)
+  masters.add(en.pcm)
+ }
+ expect(masters.size).toBe(22)
+})
+
+test('switching the spoken language keeps the same stamp masters',async()=>{
+ const {recording}=await import(speech)
+ const {reels}=await import(clips)
+ for(const key of ['pass','reject']){
+  expect(recording(key,false)).toBe(reels[key])
+  expect(recording(key,true)).toBe(reels[key])
+  expect(recording(key,true).rate).toBe(16000)
+ }
+})
+
+test('the active language drives hints, the classroom plan and the tutorial',async()=>{
+ const {chiefWords,activity}=await import('../lib/i18n')
+ const {default:plan}=await import('../plan.mjs' as string)
+ for(const pair of [chiefWords.voiceHint,chiefWords.silentHint,chiefWords.tutorial]){
+  expect(pair[0]).toContain('粵語')
+  expect(pair[1]).toContain('English')
+  expect(pair[1]).not.toContain('Cantonese')
+ }
+ for(const record of [plan,activity]){
+  const text=JSON.stringify(record)
+  expect(text).toContain('English voice, stamps only and mute')
+  expect(text).not.toContain('Cantonese voice')
+ }
+})

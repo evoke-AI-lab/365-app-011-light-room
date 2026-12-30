@@ -784,7 +784,7 @@ export const activity: Profile = {
       "timing": {
         "5": {
           "zh-HK": "第 001 期首宗從 40 秒倒數。按鐘可改為不限時，按喇叭可切換粵語、印章或靜音。拖章到報紙上，放到紙外可取消，也可直接按章。核對數字和單位。",
-          "en": "Issue 001 opens with 40 seconds. The clock turns off the limit. The speaker cycles through Cantonese voice, stamps only and mute. Drag to the paper or tap a stamp. Drop outside to cancel. Check both figures and the unit."
+          "en": "Issue 001 opens with 40 seconds. The clock turns off the limit. The speaker cycles through English voice, stamps only and mute. Drag to the paper or tap a stamp. Drop outside to cancel. Check both figures and the unit."
         },
         "10": {
           "zh-HK": "在「選期」開第 003 期，輪流讀取黑臉琵鷺點算紀錄和蓋章。把后海灣的點算數乘二，能支持頭條嗎？",
@@ -844,9 +844,9 @@ export const chiefWords = {
   voice: ['粵語', 'Voice'],
   impact: ['印章', 'Stamp'],
   silent: ['靜音', 'Mute'],
-  voiceHint: ['粵語對白及蓋章聲。按一下只保留蓋章聲。', 'Cantonese voice and stamp sounds. Press for stamps only.'],
+  voiceHint: ['粵語對白及蓋章聲。按一下只保留蓋章聲。', 'English voice and stamp sounds. Press for stamps only.'],
   impactHint: ['只有蓋章聲。按一下靜音。', 'Stamp sounds only. Press to mute.'],
-  silentHint: ['已靜音。按一下恢復粵語對白及蓋章聲。', 'Muted. Press to restore Cantonese voice and stamp sounds.'],
+  silentHint: ['已靜音。按一下恢復粵語對白及蓋章聲。', 'Muted. Press to restore English voice and stamp sounds.'],
   ask: ['頭條有數據支持嗎？', 'Is the claim supported?'],
   drag: ['把章拖到報上，或按章。', 'Drag or tap a stamp.'],
   mission: ['讀圖核實', 'Check the facts'],
@@ -855,7 +855,7 @@ export const chiefWords = {
   resume: ['按鐘恢復倒數', 'Tap to resume'],
   enabled: ['已設倒數。按一下可改為不限時。時間到仍可作答。', 'Timer on. Press to turn it off. You can still stamp after zero.'],
   disabled: ['不限時，按一下可恢復倒數。', 'Untimed. Press to resume the countdown.'],
-  tutorial: ['每宗倒數，按鐘可改為不限時。時間到仍可蓋章。按喇叭可選粵語對白及蓋章聲、只聽蓋章聲或靜音。', 'Tap the timer to turn it off. At zero you can still stamp. The speaker switches between Cantonese with stamp sounds, stamps only and mute.'],
+  tutorial: ['每宗倒數，按鐘可改為不限時。時間到仍可蓋章。按喇叭可選粵語對白及蓋章聲、只聽蓋章聲或靜音。', 'Tap the timer to turn it off. At zero you can still stamp. The speaker switches between English with stamp sounds, stamps only and mute.'],
   hurry: ['快截稿了！', 'Deadline near!'],
   overtime: ['補時！照常蓋章。', 'Extra time! Keep going.'],
   paused: ['暫停中', 'Paused'],
