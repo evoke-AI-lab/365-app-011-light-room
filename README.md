@@ -18,7 +18,7 @@ Stamp one decision. PASS requires support for the whole claim. REJECT a contradi
 
 每宗有 40 至 90 秒，按閱讀量和難度分配。總編在最後 8 秒催稿。倒數歸零便進入補時，仍可蓋章，不會扣分或代答。按時鐘可切換不限時，再按可接續倒數。也可用 Tab 選鐘，再按 Enter 或空白鍵。翻到別期、查閱操作教學、開啟對話框、切到深度編輯或暫離分頁時，原題會暫停。切換語言會保留餘秒。已下載的作品保留原題和判斷，不記錄速度。重新匯入後，未完成的題目獲得完整時間。
 
-你蓋章後，總編才會回應你的判斷。留意他手中的鉛筆。判斷正確時，他會豎起拇指。連錯兩次，他會握拳。再錯一次，他會舉掌叫停。靜音或減少動態時，仍可從表情、手勢和文字查看結果。讀報時請看版別旁的資料時段。報眉印的是課堂版本日期。
+蓋章後，留意總編的表情。答對時他會笑，首次錯判時他會挑眉，連續錯判時他會咬緊牙關，再錯一次便叫停印刷。靜音或選用減少動態時，仍可從表情和文字查看結果。讀報時請看版別旁的資料時段。報眉印的是課堂版本日期。
 
 試用不限時課堂可開啟 `?timer=off#Check`。八分鐘的棒球活動用 `?edition=78&timer=off#Check`，直接派發第二步用 `?edition=78&timer=off&ddstep=2#Check`。一般「教師備課」產生的學生連結保留標準倒數，學生可按鐘關閉。
 
@@ -26,7 +26,7 @@ Read the headline and check the figures. The black ✓ PASS stamp and white × R
 
 Each case starts with 40 to 90 seconds, depending on reading load and difficulty. The chief calls the last eight seconds. At zero you get extra time. You can still stamp, with no automatic verdict or penalty. Press the clock to turn off the timer, then press again to resume. You can also Tab to it and press Enter or Space. Browsing issues, opening a guide or dialog, visiting Editor or leaving the tab pauses the case. Switching languages preserves the remaining time. Saved work retains the case and decisions, but no reading speed. Reopening a file gives an unfinished case its full allowance.
 
-The chief reacts to your decision only after you stamp. Watch the pencil hand. A correct call gets a thumbs-up. Two misses in a row bring a clenched fist. On the third, the chief raises his palm to stop the presses. You can still see the gesture, expression and verdict with sound or motion turned off. The date at the top identifies the school edition. Look beside the section name for the data period.
+Watch the chief’s face after you stamp. A good call earns a grin. One miss raises an eyebrow, two in a row make him grit his teeth and a third stops the presses. The expression and written verdict still appear with sound or motion turned off. The date at the top identifies the school edition. Look beside the section name for the data period.
 
 Use `?timer=off#Check` for untimed play, `?edition=78&timer=off#Check` for the eight-minute baseball activity, or `?edition=78&timer=off&ddstep=2#Check` for an untimed assignment at step two. Ordinary teacher links keep the default countdown. Pupils can switch it off in the game.
 

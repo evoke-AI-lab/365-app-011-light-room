@@ -74,3 +74,19 @@ test('the clock keeps its dial colour while the deadline flips',()=>{
   expect(frame).not.toMatch(/(?:color|background|opacity|filter)\s*:/i)
  }
 })
+
+test('the chief is a head-and-shoulders portrait with unobstructed facial layers',async()=>{
+ const illustration='../lesson/chief.mjs'
+ const {chief}=await import(illustration)
+ const svg=chief()
+ expect(svg.match(/class="chief-(?:head|neck|shoulders|collar|tie|hair|mouth|gaze)"/g)).toHaveLength(8)
+ expect(svg.match(/class="chief-brow /g)).toHaveLength(2)
+ expect(svg.match(/class="chief-pupil"/g)).toHaveLength(2)
+ expect(svg.indexOf('class="chief-head"')).toBeGreaterThan(svg.indexOf('class="chief-collar"'))
+ const stylesheet=readFileSync('lesson/activity.css','utf8')
+ expect(svg+stylesheet).not.toMatch(/chief-(?:pose|elbow|copy|pencil|phone|wrist|sheet)|ed-(?:thumb|fist|pinch|cuff|palm)/)
+ for(const shape of ['closed','mid','round','shout','grit','smile']){
+  expect(svg).toContain('class="ed-'+shape+'"')
+  expect(stylesheet).toContain('.chief-head .chief-mouth .ed-'+shape)
+ }
+})

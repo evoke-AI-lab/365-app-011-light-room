@@ -185,14 +185,14 @@ Source data and Peer review both offer an editable challenge. A partner opens it
 
 ## 夜班錄音室 · Night desk recordings
 
-《數讀日報》的黑白總編、百葉窗、轉盤電話、圖案、印章和分層動畫均為本作品原創。課堂版日期為 2027 年 1 月 11 日，八十年代報館風格不代表資料的時段。報道各自標示資料範圍。遊戲內不會合成語音、讀取咪高峰或呼叫語音服務。聲音選擇只在本次開啟期間生效，作品檔案不記錄音量或個人聲音。
+《數讀日報》的黑白總編、百葉窗、城市剪影、圖案、印章和分層動畫均為本作品原創。課堂版日期為 2027 年 1 月 11 日，八十年代報館風格不代表資料的時段。報道各自標示資料範圍。遊戲內不會合成語音、讀取咪高峰或呼叫語音服務。聲音選擇只在本次開啟期間生效，作品檔案不記錄音量或個人聲音。
 
-The illustrated editor, blinds, rotary phone, print effects, stamps and animation are original. The 1980s newsroom is a visual setting. The edition is dated 11 January 2027 and each story gives the dates of its records. All clips ship with the lesson. The game uses no microphone, speech service or model. Sound preferences last for this session only and do not enter student files.
+The illustrated editor, blinds, skyline, print effects, stamps and animation are original. The 1980s newsroom is a visual setting. The edition is dated 11 January 2027 and each story gives the dates of its records. All clips ship with the lesson. The game uses no microphone, speech service or model. Sound preferences last for this session only and do not enter student files.
 
-本作為虛構總編撰寫十一句粵語對白。製作時在獲授權的 ElevenLabs 訂閱下，使用公用聲庫「Wognlee - Casual」及 `eleven_v4` 模型，以粵語 `yue` 預先配音。沒有上載真人參考錄音、學生資料或自建聲線。配音檔以 24 kHz、16 位元、單聲道 PCM 收錄。製作時只調校各句的整體音量和剪接空白，保留說話的聲調、語速及呼吸。編輯室內的鉛筆、稿紙和雙手分層繪製。口型按錄音節奏每秒對應十六格。選用減少動態時，表情和手勢保持靜止，聲音選項仍然有效。
+本作為虛構總編撰寫十一句粵語對白。製作時在獲授權的 ElevenLabs 訂閱下，使用公用聲庫「Wognlee - Casual」及 `eleven_v4` 模型，以粵語 `yue` 預先配音。沒有上載真人參考錄音、學生資料或自建聲線。配音檔以 24 kHz、16 位元、單聲道 PCM 收錄。製作時只調校各句的整體音量和剪接空白，保留說話的聲調、語速及呼吸。總編的眉眼、嘴部及肩頸分層繪製。口型按錄音節奏每秒對應十六格。選用減少動態時，頭肩和表情保持靜止，聲音選項仍然有效。
 
 兩款印章保留原來的 16 kHz 撞擊、橡膠回彈及機械餘震聲，由波形及短促噪聲合成。遊戲只內置本課所用的成品聲音，沒有音樂、模型、服務憑證或錄音功能。語音的使用受製作時的 ElevenLabs 服務條款和聲庫授權約束。
 
-Eleven original Cantonese lines for the fictional chief were produced under an authorised ElevenLabs subscription with the public library voice Wognlee - Casual, model `eleven_v4` and language `yue`. No reference recording, student data or custom voice was supplied. The lesson contains the finished performances as 24 kHz mono 16-bit PCM. Editing was limited to line levels and silence. The recordings retain the original rhythm, pitch and breaths. Separate layers animate the pencil, galley and hands. Six mouth shapes follow each line at 16 frames per second. Reduced motion leaves the gesture and expression in place and keeps the sound controls available.
+Eleven original Cantonese lines for the fictional chief were produced under an authorised ElevenLabs subscription with the public library voice Wognlee - Casual, model `eleven_v4` and language `yue`. No reference recording, student data or custom voice was supplied. The lesson contains the finished performances as 24 kHz mono 16-bit PCM. Editing was limited to line levels and silence. The recordings retain the original rhythm, pitch and breaths. Separate layers animate the brows, eyes, mouth and shoulders. Six mouth shapes follow each line at 16 frames per second. Reduced motion keeps each expression still and leaves the sound controls available.
 
 The two original 16 kHz impact sounds combine synthetic waveforms and noise for contact, rubber rebound and mechanical return. No music, model, credentials or recording tools are included. Voice use is subject to the ElevenLabs terms and voice-library permissions in effect at production.
