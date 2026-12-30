@@ -927,25 +927,23 @@
 #app .chief-stage:is([data-face=win],[data-face=streak],[data-face=rally],[data-face=finish]) .chief-open,
 #app .chief-stage:is([data-face=hurry],[data-face=rage]) .chief-lip-shadow{display:none}
 #app .chief-head{transform-origin:244px 203px;transform:var(--chin,rotate(-3deg))}
-#app .chief-fist{transform-origin:137px 255px;transform:var(--grip,rotate(-6deg))}
-#app .chief-card{transform-origin:357px 288px;transform:var(--copy,rotate(5deg))}
 #app .chief-open,#app .chief-pupil,#app .chief-brow{transform-box:fill-box;transform-origin:center}
 #app .chief-brow.near{transform:rotate(var(--left,-11deg)) translateY(var(--lh,0))}
 #app .chief-brow.far{transform:rotate(var(--right,-5deg)) translateY(var(--rh,0))}
 #app .chief-stage[data-face=reading]{--left:-17deg;--rh:-3px}
 #app .chief-stage[data-face=reading] .chief-pupil{translate:-4px 1px}
-#app .chief-stage:is([data-face=win],[data-face=streak],[data-face=rally],[data-face=finish]){--chin:rotate(8deg) translateY(-5px);--grip:rotate(25deg) translateY(-28px);--copy:rotate(21deg);--left:9deg;--right:13deg;--lh:-4px;--rh:-6px}
-#app .chief-stage[data-face=rally]{--chin:rotate(-4deg) translateY(-5px);--grip:rotate(-25deg) translateY(-23px);--copy:rotate(-10deg)}
-#app .chief-stage:is([data-face=miss],[data-face=review]){--chin:rotate(-9deg);--grip:rotate(9deg);--copy:rotate(-9deg);--left:16deg;--right:-24deg;--lh:-10px;--rh:5px}
+#app .chief-stage:is([data-face=win],[data-face=streak],[data-face=rally],[data-face=finish]){--chin:rotate(8deg) translateY(-5px);--left:9deg;--right:13deg;--lh:-4px;--rh:-6px}
+#app .chief-stage[data-face=rally]{--chin:rotate(-4deg) translateY(-5px);}
+#app .chief-stage:is([data-face=miss],[data-face=review]){--chin:rotate(-9deg);--left:16deg;--right:-24deg;--lh:-10px;--rh:5px}
 #app .chief-stage:is([data-face=miss],[data-face=review]) .chief-open{transform:scaleY(.8)}
 #app .chief-stage:is([data-face=miss],[data-face=review]) .chief-pupil{translate:7px -1px;scale:.79}
-#app .chief-stage[data-face=hurry]{--chin:rotate(5deg) translateY(-6px);--grip:rotate(-28deg) translateY(-9px);--copy:rotate(-15deg);--left:12deg;--right:6deg;--lh:-10px;--rh:-10px}
+#app .chief-stage[data-face=hurry]{--chin:rotate(5deg) translateY(-6px);--left:12deg;--right:6deg;--lh:-10px;--rh:-10px}
 #app .chief-stage[data-face=hurry] .chief-open{scale:1.1 1.6}
 #app .chief-stage[data-face=hurry] .chief-pupil{scale:.69 .55;translate:7px 1px}
-#app .chief-stage[data-face=overtime]{--chin:rotate(6deg);--grip:rotate(-34deg);--lh:-6px;--right:12deg}
-#app .chief-stage:is([data-face=hot],[data-face=rage]){--chin:rotate(-4deg) translateY(5px) scale(1.04);--grip:rotate(-31deg) translateY(-24px);--copy:rotate(14deg);--left:-23deg;--right:-27deg;--lh:5px;--rh:4px}
+#app .chief-stage[data-face=overtime]{--chin:rotate(6deg);--lh:-6px;--right:12deg}
+#app .chief-stage:is([data-face=hot],[data-face=rage]){--chin:rotate(-4deg) translateY(5px) scale(1.04);--left:-23deg;--right:-27deg;--lh:5px;--rh:4px}
 #app .chief-stage[data-face=hot] .chief-pupil{scale:.62}
-#app .chief-stage[data-face=rage]{--chin:rotate(1deg) translateY(5px) scale(1.10);--grip:rotate(7deg) translateY(-35px);--copy:rotate(-16deg)}
+#app .chief-stage[data-face=rage]{--chin:rotate(1deg) translateY(5px) scale(1.10);}
 #app .chief-stage[data-face=rage] .chief-open{scale:1.08 1.4}
 #app .chief-stage[data-face=rage] .chief-pupil{scale:.58 .43}
 #app .chief-stage[data-viseme] .chief-head .chief-mouth>g{display:none}
@@ -959,24 +957,17 @@
 @media(prefers-reduced-motion:no-preference){
  #app .chief-stage[data-face=reading] .chief-open{animation:ed-blink 4.7s linear infinite}
  #app .chief-stage[data-face=reading] .chief-pupil{animation:ed-watch 6.1s ease-in-out infinite}
- #app .chief-stage[data-face=reading] .chief-fist{animation:ed-scribble 4s ease-in-out infinite}
  #app .chief-stage:not([data-face=reading]) .chief-head{animation:ed-lunge .45s cubic-bezier(.13,.85,.3,1.24)}
- #app .chief-stage:not([data-face=reading]) .chief-card{animation:ed-sheet .66s ease-out}
- #app .chief-stage:not([data-face=reading]) .chief-fist{animation:ed-wave .61s ease-out}
  #app .chief-stage[data-face=rage] .chief-body{animation:ed-quiver .17s ease-in-out 5}
  #app .chief-stage[data-face=hurry] .chief-sweat{animation:ed-spray 1.21s ease-out infinite}
  #app .chief-stage[data-face=hurry] .chief-digits{animation:ed-deadline 1s ease-out infinite}
  #app .chief-stage:is([data-face=miss],[data-face=hot]) .chief-brow.near{animation:ed-twitch .38s ease-in-out 2}
  #app .chief-stage .chief-fume,#app .chief-stage .chief-curious,#app .chief-stage .chief-sun{transform-origin:center;animation:ed-puff .46s cubic-bezier(.1,.9,.46,1.32)}
  #app .chief-stage[data-viseme] .chief-body{animation:ed-speech .48s ease-in-out infinite}
- #app .chief-stage[data-viseme] .chief-fist{animation:ed-wave .68s ease-in-out infinite}
 }
 @keyframes ed-blink{0%,42%,45%,96%,99%,100%{scale:1 1}43.5%,97%{scale:1 .03}}
 @keyframes ed-watch{0%,38%,89%,100%{translate:-4px 1px}43%,69%{translate:3px 1px}71%,84%{translate:0 0}}
-@keyframes ed-scribble{0%,64%,79%,92%,100%{rotate:0deg}73%,87%{rotate:-5deg}}
 @keyframes ed-lunge{0%{scale:.96;rotate:-5deg}40%{scale:1.025;rotate:4deg}100%{scale:1;rotate:0deg}}
-@keyframes ed-sheet{0%,58%{rotate:10deg}24%{rotate:-14deg}100%{rotate:0deg}}
-@keyframes ed-wave{0%,100%{rotate:0deg}43%{rotate:11deg}70%{rotate:-6deg}}
 @keyframes ed-quiver{0%,100%{translate:0 0}26%{translate:-4px 2px}67%{translate:3px -2px}}
 @keyframes ed-spray{0%{opacity:0;translate:-12px 4px}36%,62%{opacity:1}100%{opacity:0;translate:19px -12px}}
 @keyframes ed-puff{from{scale:.42;opacity:.16}to{scale:1;opacity:1}}
@@ -1340,7 +1331,7 @@
  #app .press-game .chief-clock .chief-digits{font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){
- @keyframes chief-tick{0%{transform:perspective(108px) rotateX(-15deg);color:#fff}26%{transform:perspective(108px) rotateX(7deg)}53%{transform:perspective(108px) rotateX(0deg)}}
+ @keyframes chief-tick{0%{transform:perspective(108px) rotateX(-15deg)}26%{transform:perspective(108px) rotateX(7deg)}53%{transform:perspective(108px) rotateX(0deg)}}
  #app .press-game .chief-stage[data-timed=true][data-paused=false] .chief-digits{transform-origin:center;animation:chief-tick 1s ease-out infinite}
  #app .press-game .chief-stage[data-face=overtime] .chief-digits{animation:none}
 }
@@ -1567,3 +1558,94 @@
 @media(min-width:951px) and (max-width:1100px){
  #app .press-game:not([lang=en]) .dispatch.press-paper h1{padding-inline-end:.32em}
 }
+
+/* The hand working the pencil belongs to the editor's right arm. */
+#app .press-game .chief-sign{left:1.7%;bottom:3px;padding:2px 6px;font-size:clamp(12px,1.065vw,15px);letter-spacing:.06em}
+#app .chief-copy{transform-origin:473px 260px}
+#app .chief-elbow{transform-origin:165px 304px}
+#app .chief-wrist{transform-origin:134px 230px}
+
+#app .chief-sheet{transform-origin:450px 158px}
+#app .chief-pencil{transform-origin:100px 137px}
+#app .ed-thumb{transform-origin:120px 141px}
+#app .ed-index{transform-origin:114px 142px}
+#app .ed-pinch{transform-origin:114px 140px}
+#app .chief-pose{display:none}
+#app .chief-stage:is([data-face=reading],[data-face=miss],[data-face=review],[data-face=overtime]) .ed-writing,
+#app .chief-stage:is([data-face=win],[data-face=streak],[data-face=rally],[data-face=finish]) .ed-approve,
+#app .chief-stage[data-face=hurry] .ed-point,
+#app .chief-stage[data-face=hot] .ed-fist,
+#app .chief-stage[data-face=rage] .ed-halt{display:inline}
+
+/* Keep the silhouettes of the palm and pencil in the mobile portrait. */
+@media(max-width:950px) and (min-height:741px),(max-width:759px){
+ #app .press-game .chief-stage .chief-portrait,
+ #app .press-game .press-result .chief-stage .chief-portrait{transform:translate(1.9%,7.5%) scale(1.19)}
+ #app .chief-stage .chief-elbow{scale:.92;translate:5px 0}
+ #app .chief-stage .chief-copy{translate:-10px 1px}
+ #app .press-game .chief-stage[data-face=rage] .chief-portrait,
+ #app .press-game .press-result .chief-stage[data-face=rage] .chief-portrait{transform:translate(1.2%,3.5%) scale(1.09)}
+}
+
+
+#app .chief-stage:is([data-face=miss],[data-face=review]) .chief-elbow{transform:translate(-8px,-6px) rotate(-1deg)}
+#app .chief-stage[data-face=miss] .chief-wrist{transform:rotate(-2deg)}
+#app .chief-stage[data-face=overtime] .chief-wrist{transform:rotate(-1deg)}
+#app .chief-stage[data-face=review] .chief-wrist{transform:rotate(-1.5deg)}
+#app .chief-stage[data-face=review] .chief-pencil{transform:rotate(-5deg)}
+#app .chief-stage[data-face=streak] .chief-wrist{transform:rotate(-4deg)}
+#app .chief-stage[data-face=rally] .chief-elbow{transform:rotate(-5deg)}
+#app .chief-stage[data-face=finish] .chief-wrist{transform:rotate(6deg)}
+#app .chief-stage[data-face=rage] .chief-wrist{transform:rotate(-1.6deg)}
+#app .chief-stage[data-face=hot] .chief-elbow{transform:rotate(-2deg)}
+#app .chief-stage:is([data-face=miss],[data-face=hot]) .chief-copy{transform:rotate(-3deg)}
+#app .chief-stage:is([data-face=win],[data-face=rally],[data-face=finish]) .chief-sheet{transform:rotate(3deg)}
+#app .chief-stage[data-face=rage] .chief-copy{transform:rotate(2deg)}
+@media(max-width:950px) and (min-height:741px),(max-width:759px){
+ #app .chief-stage .chief-phone{translate:0 17px}
+}
+
+/* Each action has its own lead, impulse and follow through. The thumb
+   keeps the copy pinned as the loose paper pivots about the pinch. */
+@media(prefers-reduced-motion:no-preference){
+ #app .chief-stage[data-face=reading] .chief-pencil{animation:ed-pencil 5.1s ease-in-out infinite}
+ #app .chief-stage[data-face=reading] .ed-pinch{animation:ed-pinch 5.1s ease-in-out infinite}
+ #app .chief-stage[data-face=reading] .chief-wrist{animation:ed-notes 5.1s ease-in-out infinite}
+ #app .chief-stage[data-face=reading] .chief-sheet{animation:ed-read 6.1s ease-in-out infinite}
+ #app .chief-stage[data-face=hurry] .chief-elbow{animation:ed-beckon .96s cubic-bezier(.3,.05,.26,1) infinite}
+ #app .chief-stage[data-face=hurry] .ed-index{animation:ed-index .96s cubic-bezier(.21,.1,.35,1) infinite}
+ #app .chief-stage[data-face=hurry] .chief-wrist{animation:ed-rap .96s ease-in-out infinite}
+ #app .chief-stage[data-face=overtime] .chief-elbow{animation:ed-ease .78s ease-out}
+ #app .chief-stage[data-face=miss] .chief-elbow{animation:ed-doubt .81s ease-out}
+ #app .chief-stage[data-face=miss] .chief-pencil{animation:ed-poise .82s ease-out}
+ #app .chief-stage:is([data-face=review],[data-face=miss],[data-face=hot]) .chief-sheet{animation:ed-inspect .88s cubic-bezier(.1,.75,.34,1.14)}
+ #app .chief-stage:is([data-face=win],[data-face=rally],[data-face=finish],[data-face=streak]) .chief-elbow{animation:ed-bravo .87s cubic-bezier(.19,.69,.25,.99)}
+ #app .chief-stage:is([data-face=win],[data-face=rally],[data-face=finish],[data-face=streak]) .ed-thumb{animation:ed-thumb .62s cubic-bezier(.13,.83,.32,1.15)}
+ #app .chief-stage:is([data-face=rally],[data-face=streak]) .chief-wrist{animation:ed-cheer .86s ease-in-out}
+ #app .chief-stage:is([data-face=finish],[data-face=rally]) .chief-copy{animation:ed-run .68s ease-out}
+ #app .chief-stage[data-face=hot] .chief-elbow{animation:ed-pound .48s ease-in-out 2}
+ #app .chief-stage[data-face=hot] .chief-wrist{animation:ed-clench .48s ease-in-out 2}
+ #app .chief-stage[data-face=rage] .chief-elbow{animation:ed-halt .86s cubic-bezier(.17,.74,.26,1.05)}
+ #app .chief-stage[data-face=rage] .chief-wrist{animation:ed-palm .73s cubic-bezier(.18,.66,.26,1)}
+ #app .chief-stage[data-face=rage] .chief-sheet{animation:ed-flap .28s ease-in-out 3}
+}
+@keyframes ed-pencil{0%,18%,41%,100%{transform:rotate(0)}21%,30%{transform:rotate(3.6deg)}25%,34%{transform:rotate(-1.5deg)}75%{transform:rotate(.7deg)}}
+@keyframes ed-pinch{20%,29%{transform:scale(.98,1)}24%,33%{transform:scale(1.02,.995)}}
+@keyframes ed-notes{17%,42%{transform:rotate(0)}20%,30%{transform:rotate(-1.6deg)}25%,35%{transform:rotate(1.2deg)}}
+@keyframes ed-read{0%,37%,82%,100%{transform:rotate(0)}43%,68%{transform:rotate(4.5deg)}73%{transform:rotate(-1deg)}}
+@keyframes ed-beckon{0%,78%,100%{transform:rotate(0)}15%{transform:rotate(-4deg) translateY(-5px)}33%{transform:rotate(1deg) translateY(4px)}54%{transform:rotate(-3deg) translateY(-3px)}}
+@keyframes ed-index{0%,76%,100%{transform:rotate(0)}15%,54%{transform:rotate(8deg)}30%,65%{transform:rotate(-3deg)}}
+@keyframes ed-rap{0%,80%,100%{transform:rotate(0)}16%{transform:rotate(3deg)}30%{transform:rotate(-3deg)}53%{transform:rotate(4deg)}}
+@keyframes ed-ease{0%{transform:translateY(-14px) rotate(-2deg)}66%{transform:translateY(4px)}}
+@keyframes ed-doubt{0%{transform:translate(-10px,-4px) rotate(-2deg)}36%{transform:translate(-8px,-13px) rotate(-1deg)}67%{transform:translate(-7px,-7px) rotate(-2deg)}}
+@keyframes ed-poise{0%{transform:rotate(-2.5deg)}25%{transform:rotate(1.7deg)}65%{transform:rotate(-1.5deg)}}
+@keyframes ed-inspect{0%{transform:rotate(-1deg)}28%{transform:rotate(7deg)}70%{transform:rotate(-2deg)}}
+@keyframes ed-bravo{0%{transform:translateY(32px) rotate(-3deg)}28%{transform:translateY(-9px) rotate(1deg)}47%{transform:translateY(3px) rotate(-2deg)}75%{transform:translateY(-3px)}}
+@keyframes ed-thumb{0%{transform:rotate(-29deg) scale(.93,.82)}49%{transform:rotate(6deg) scale(1,1.04)}72%{transform:rotate(-3deg)}}
+@keyframes ed-cheer{0%{transform:rotate(-2deg)}39%{transform:rotate(3deg)}67%{transform:rotate(-6deg)}}
+@keyframes ed-run{0%{transform:rotate(0)}35%{transform:rotate(-4deg) translateY(-7px)}74%{transform:rotate(2deg) translateY(3px)}}
+@keyframes ed-pound{0%,100%{transform:translateY(0) rotate(-2deg)}35%{transform:translateY(-14px) rotate(-5deg)}61%{transform:translateY(15px) rotate(1deg)}80%{transform:translateY(-2px)}}
+@keyframes ed-clench{0%,100%{transform:rotate(0)}33%{transform:rotate(5deg) scale(.94)}60%{transform:rotate(-4deg) scale(1.04,.99)}}
+@keyframes ed-halt{0%{transform:translateY(36px) rotate(-3deg)}30%{transform:translateY(-5px) rotate(0)}58%{transform:translateY(2px) rotate(-2deg)}}
+@keyframes ed-palm{0%{transform:rotate(-4deg) scale(.7,.75)}32%{transform:rotate(-2deg) scale(1.014,1.015)}61%{transform:rotate(-1.2deg) scale(.985)}}
+@keyframes ed-flap{0%,100%{transform:rotate(1deg)}40%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}}

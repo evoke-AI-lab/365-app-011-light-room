@@ -18,11 +18,7 @@ const office=`<defs>
   <path d="M0 184H520" stroke="white" stroke-width="3"/>
   <path d="M100 0V177M464 0V173" stroke-width="8"/>
  </g>
- <g stroke-width="3">
-  <path d="M422 116 500 92 530 240 436 255Z" fill="white"/>
-  <path d="M435 124 491 108M439 134 494 118M441 142 497 126M451 173 500 159" stroke-width="2"/>
- </g>
- <g transform="translate(-8 3)">
+ <g class="chief-phone" transform="translate(-1 152) scale(.539 .438)">
   <path d="M0 301 6 253 27 220 41 177 60 159 97 166 123 199 148 255 136 297Z" fill="#111" stroke="white" stroke-width="4"/>
   <path d="M20 263 54 202H100L128 263Z" fill="url(#ed-dark)" stroke="white" stroke-width="3"/>
   <ellipse cx="73" cy="234" rx="36" ry="25" fill="#fff"/>
@@ -41,25 +37,7 @@ const shirt=`<path d="M158 179 197 161 219 151 315 158 347 183Q414 199 438 240L4
  <path d="M222 257 234 245 251 240 241 302H220L229 274ZM277 232 304 267 313 252 336 218 311 268 292 254 303 302 268 297Z" fill="#111" stroke="none"/>
  <path d="M239 228 266 216 285 228 271 259 289 302 228 307 251 253Z" fill="#111" stroke-width="3"/>
  <path d="M249 235 273 225M253 247 275 238M251 271 274 260M243 290 278 272M240 303 280 283" stroke="white" stroke-width="4"/>
- <path d="M189 185 219 246M331 184 305 231M122 248 135 226M211 278 207 261M326 282 344 254M324 274 335 253M384 222 402 240" fill="none" stroke-width="2"/>
- <path d="M67 304 76 262 100 227 137 216 177 245 178 282 159 306Z" fill="white"/>
- <path d="M87 259 69 291 131 267 105 288 144 281 147 304H72" fill="#111"/>
- <path d="M72 261 97 235 132 229 168 252 170 273 129 251 85 269Z" fill="url(#ed-dots)"/>`
-const pencil=`<g class="chief-fist">
- <g transform="rotate(-19 132 198)" stroke-width="3">
-  <path d="M117 106 124 75 131 106V254H117Z" fill="white"/>
-  <path d="M121 91 124 75 128 91ZM118 105H131V250H118Z" fill="#111"/>
-  <path d="M122 111V245M126 110V231" stroke="#fff" stroke-width="1.6"/>
- </g>
- <path d="M117 226 102 217 99 205 103 197 102 187 108 177 126 164 137 161 147 166 146 176 152 174 167 186 170 198 166 208 171 221 161 236 143 249 118 245Z" fill="white" stroke-width="3.6"/>
- <path d="M103 211 119 221 136 212 129 203 145 194 142 184 133 184 148 175 158 183 168 202 166 210 169 219 160 233 142 247 118 237" fill="url(#ed-dots)" stroke="none"/>
- <path d="M102 197 115 186 133 177 141 177 144 183 137 190 119 201M102 209 114 200 132 194 139 198 138 204 119 215M112 220 130 211 138 214 137 221 123 228M163 205 157 194 153 188 142 187 133 200 142 205 150 201 143 216 150 226M130 169 137 168 139 173" fill="none" stroke-width="2.7"/>
- <path d="M103 192 107 179 124 167 128 168 113 184ZM141 204 149 202 144 218 152 229 138 223 140 213 133 205ZM118 226 137 230 143 238 157 234 143 249 116 242Z" fill="#111" stroke-width="1"/>
- <path d="M154 202 151 215 158 221M117 188 123 183M107 200 112 197M112 212 117 210M120 220 124 218" stroke-width="1.3" fill="none"/>
- <path d="M98 246 107 222 150 243 160 259 145 274Z" fill="#fff"/>
- <circle cx="121" cy="243" r="4" fill="#151515"/>
- </g>`
-
+ <path d="M189 185 219 246M331 184 305 231M122 248 135 226M211 278 207 261M326 282 344 254M324 274 335 253M384 222 402 240" fill="none" stroke-width="2"/>`
 
 const eye=(x,near)=>`<g transform="translate(${x} 103) scale(${near?1:-.82} 1)">
  <path d="M-22-5Q-12-17 5-16L23-9 16-4 24 8 16 14-4 12-14 11Z" stroke="none" fill="url(#ed-dots)"/>
@@ -135,24 +113,11 @@ const face=`<g class="chief-head">
  <path class="chief-vein" d="M256 58 266 65 271 56M276 59 273 69 283 72M280 77 271 73 267 81M264 78 265 71 257 68" fill="none" stroke-width="3.3"/>
  </g>`
 
-
-const gestures=`<g class="chief-card">
- <path d="M340 288 384 177 514 203 478 303H342Z" fill="white" stroke-width="4"/>
- <path d="M366 283 397 187 499 207 469 301H355Z" fill="url(#ed-dots)" stroke-width="2"/>
- <path d="M348 289 371 157 514 178 494 300Z" fill="#fff" stroke-width="3"/>
- <g transform="translate(388 173) rotate(9)">
-  <path d="M-5 0H113M-5 20H110M-5 26H107" fill="none" stroke-width="2"/>
-  <path d="M-5 10H39M47 10H100" stroke-width="9"/>
-  <path d="M-5 38H52M58 38H102M-5 44H52M58 44H100M-5 50H52M58 50H100M-5 56H52M58 56H100" stroke-width="2.7"/>
- </g>
- <path d="M348 260 352 231 364 213 383 199 391 202 389 214 377 223 380 239 367 267Z" fill="white"/>
- <path d="M355 235 368 230 377 222M374 208 383 208 386 213" stroke-width="1.8" fill="none"/>
- </g>
- <g class="chief-bang">
-  <path d="M26 75 167 113 69 25 176 88 140-6 193 73 282 51 364-3 332 70 488 19 369 99 531 100 358 139 464 193 327 157 391 246 292 161 192 185 161 201 169 133 10 144 148 121Z" stroke="#111" stroke-width="4" fill="white"/>
-  <path d="M32 83 131 111M119 68 162 95M297 59 334 30 326 53M355 87 409 64M379 123 480 106M369 136 406 158M58 139 120 132" stroke-width="4"/>
+const bursts=` <g class="chief-bang">
+  <path d="M136 78 169 92 149 12 193 73 282 51 364-3 332 70 488 19 369 99 531 100 358 139 464 193 327 157 391 246 292 161 192 185 170 168 174 113Z" stroke="#111" stroke-width="4" fill="white"/>
+  <path d="M170 66 179 86M297 59 334 30 326 53M355 87 409 64M379 123 480 106M369 136 406 158" stroke-width="4"/>
  </g>`
-const extras=`<g class="chief-curious"><g transform="translate(376 36) rotate(12)">
+const extras=`<g class="chief-curious"><g transform="translate(377 30) rotate(12)">
  <path d="M-13 12Q-12-12 14-11Q41-10 39 16Q39 31 18 35L12 47H0V30Q21 17 16 10 14 4 7 16Z M-1 52H15V67H-1Z" fill="#0b0b0b" stroke="white" stroke-width="3.8"/>
  </g></g>
  <g class="chief-sweat" fill="white" stroke-width="3.5">
@@ -163,15 +128,173 @@ const extras=`<g class="chief-curious"><g transform="translate(376 36) rotate(12
   <path d="M394 83Q395 100 415 95M399 51Q395 33 417 37M444 41Q458 28 462 50M464 77Q475 93 452 93" stroke-width="2.2" fill="none"/>
  </g>
  <g class="chief-sun" stroke="#111" stroke-width="3" fill="white">
-  <path d="M376 30 385 60 416 64 388 72 380 105 370 74 340 67 368 59ZM111 23 118 43 142 47 121 54 117 78 108 55 86 52 107 42ZM454 78 460 97 480 102 461 107 458 127 450 107 432 105 450 98Z"/>
+  <path d="M376 30 385 60 416 64 388 72 380 105 370 74 340 67 368 59ZM53 28 58 46 79 48 60 54 57 73 48 56 29 54 46 47ZM454 78 460 97 480 102 461 107 458 127 450 107 432 105 450 98Z"/>
  </g>
  <g class="chief-sparks" stroke="#111" stroke-width="4" fill="white">
-  <path d="M92 53 143 67 134 78 174 104 112 86 122 75Z M44 116 111 103 101 114 166 119 90 128 94 119Z M335 156 370 117 366 140 430 124 360 165 364 149Z"/>
+  <path d="M4 39 43 56 34 63 72 92 14 65 23 58Z M4 82 49 98 31 104 56 119 11 106 19 101Z M335 156 363 118 359 136 385 123 352 157 354 141Z"/>
  </g>`
+
+// His left hand holds the far edge. The fingers go behind the galley,
+// the thumb and the edge of its nail lie in front of the paper.
+const copyArm=`<g class="chief-copy">
+ <path d="M409 306Q416 271 429 257L453 234 484 219 515 241 533 305Z" fill="white" stroke-width="4.8"/>
+ <path d="M437 251Q475 260 518 237L500 266 513 259 494 286 501 306H425Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M412 302 427 265Q458 269 492 257L472 277 497 269Q483 277 476 301H452L469 281 441 293 447 277Z" fill="#111" stroke="none"/>
+ <path d="M432 242Q469 214 480 208L513 224 517 250Q479 268 437 266Z" fill="#fff" stroke-width="3.4"/>
+ <path d="M483 232Q491 249 490 258M492 253 514 243" stroke-width="1.7" fill="none"/>
+ <circle cx="501" cy="244" r="4" fill="#111" stroke="none"/>
+ <path d="M441 197 430 163C430 146 441 133 456 135Q467 132 474 139C491 138 501 149 500 159Q510 168 506 181C512 196 502 211 500 222L501 238 455 246 455 221Z" fill="#fff" stroke-width="4.5"/>
+ <path d="M475 146Q485 141 498 157L497 165Q509 180 498 195L492 211 491 236 453 245 458 199Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M502 189Q499 210 486 217L500 215 489 228 491 236 453 245 456 220Z" fill="#111" stroke="none"/>
+ <path d="M499 159Q490 152 482 157M505 180Q501 175 496 174M499 201 495 205" fill="none" stroke-width="2"/>
+ <g class="chief-sheet">
+  <path d="M369 131 444 106 471 122 452 289 361 304Z" fill="#fff" stroke-width="3"/>
+  <path d="M388 123 462 108 478 139 455 269 325 312Z" fill="url(#ed-dots)" stroke-width="3.2"/>
+  <path d="M353 105Q399 110 469 133Q447 208 438 310L318 283Q348 178 353 105Z" fill="#fff" stroke-width="4.2"/>
+  <g transform="translate(361 122) rotate(13)" stroke-linecap="butt">
+   <path d="M0 0H91M0 21H90M0 25H89M0 29H88" fill="none" stroke-width="2"/>
+   <path d="M0 11H44M50 11H91" stroke-width="10"/>
+   <path d="M0 38H40M0 43H40M0 48H40M0 53H39M1 58H39M1 63H30M1 75H40M1 80H40M1 85H37M1 90H40M1 95H40M1 100H40M1 105H42M1 110H42M2 115H41M2 120H34M48 80H91M48 85H92M48 90H92M49 95H93M49 100H71" stroke-width="2.3"/>
+   <path d="M47 37H90V73H47Z" fill="url(#ed-dots)" stroke-width="1.5"/>
+   <path d="M47 59 56 52 73 60 90 46V73H47Z" fill="#111" stroke="none"/>
+   <path d="M44 37V122M4 131H91" fill="none" stroke-width="1"/>
+  </g>
+ </g>
+ <path d="M460 218Q441 208 441 183L426 166Q421 156 428 152L465 165Z" fill="url(#ed-dots)" stroke="none"/>
+ <g class="chief-paper-grip">
+  <path d="M494 183C494 163 482 153 464 148L442 136C430 131 421 138 425 149Q428 159 445 166L454 172C460 177 447 189 450 202Q452 217 460 220L462 237 488 230" fill="white" stroke-width="4"/>
+  <path d="M444 158 459 164Q467 169 463 178L470 167 482 176 489 190 486 217 488 232 461 236 457 213Q465 207 473 207L456 204 461 195 461 175Z" fill="url(#ed-dots)" stroke="none"/>
+  <path d="M428 148Q426 139 435 139L449 146 442 155 435 153Z" stroke-width="1.65" fill="white"/>
+  <path d="M448 149 451 145M449 154 453 151M470 157Q475 165 473 171M456 199Q457 190 465 185M480 197Q482 190 479 185M465 214 474 213" fill="none" stroke-width="1.95"/>
+  <path d="M483 170Q490 178 489 197L492 188Q497 191 496 201Q491 215 483 226L470 232Q476 219 474 215L482 209Q488 197 483 170ZM435 157Q440 159 452 164L458 168 457 173Z" fill="#111" stroke="none"/>
+ </g>
+</g>`
+// The wrist slips into a cuff with a curved opening. Both sleeve panels
+// swing about the same elbow; the hand has a second pivot inside that cuff.
+const rolledSleeve=`<path d="M82 315Q79 284 99 260L116 246 167 232Q187 249 197 279L214 316Z" fill="white" stroke-width="5"/>
+ <path d="M93 268 131 276 157 268 142 287 186 264 175 284 192 279 186 308H90Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M95 271Q109 273 135 271L109 288 130 282 100 308H79ZM144 282Q168 280 184 258L179 271 191 279 160 302H142L166 283 148 289 165 276Z" fill="#111" stroke="none"/>
+ <path d="M101 246Q92 233 120 221C146 212 165 211 173 219L179 246 116 276Z" fill="#111" stroke-width="4.2"/>`
+
+const cuffFront=`<path d="M100 238Q112 241 135 231L172 217Q178 221 181 231L187 252Q169 264 126 275L110 274Z" stroke-width="4.2" fill="white"/>
+ <path d="M104 243Q135 246 175 222L175 229Q135 247 113 249L118 271 112 272Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M145 235Q151 244 156 264M151 235 160 260M158 257Q173 252 184 244" stroke-width="1.7" fill="none"/>
+ <path d="M177 229 184 246 181 234ZM110 270 116 271 125 276 110 274ZM125 244Q132 240 142 240L139 243Z" stroke="none" fill="#111"/>
+ <ellipse cx="166" cy="242" rx="6.2" ry="5.6" stroke-width="1.4" fill="#111"/>
+ <path d="M163 242 166 239" stroke="white" stroke-width="1.8"/>`
+// The shaft rests on the middle finger. Its sharpened end clears the
+// fingertips; the index and the thumb overlap it on the near side.
+const writing=`<g class="chief-pose ed-writing">
+ <path d="M113 245C107 223 101 222 89 208Q77 195 79 181Q69 177 70 163L75 141Q91 111 126 119C143 127 157 148 160 169L160 193Q157 205 170 230L146 253Z" fill="white" stroke-width="4.6"/>
+ <path d="M133 128Q143 155 136 174L119 194 105 210 116 223 124 239 164 228Q153 198 157 184C160 162 149 142 133 128Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M87 150Q103 148 128 170L115 204 104 211 120 217Q138 212 145 193L148 200 139 216 151 210 147 219 165 226 124 239 117 218 101 219 82 198Z" stroke="none" fill="#111"/>
+ <path d="M78 146Q68 154 70 166Q71 177 83 180L100 180C113 178 120 171 112 162L98 151 89 148" fill="white" stroke-width="3.45"/>
+ <path d="M81 175Q75 168 80 159L98 162 110 171 101 177Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M75 177Q72 184 79 192Q87 200 98 198L116 191C127 186 120 174 110 173L94 175 84 172" fill="white" stroke-width="3.8"/>
+ <path d="M86 190 114 183 117 189 98 196 88 196Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M87 196C86 206 98 216 108 214L124 206C134 200 129 188 119 190L103 195 99 196" fill="white" stroke-width="3.35"/>
+ <path d="M100 211 121 199 128 199 124 204 109 213Z" stroke="none" fill="url(#ed-dots)"/>
+ <path d="M98 177 109 176Q113 177 115 181L109 187 99 188M113 198 122 194Q126 196 125 199L117 205 114 203M83 183 87 181M93 198 97 201M95 187 98 185" stroke-width="1.6" fill="none"/>
+ <path d="M123 215Q131 214 140 201M152 198 153 210M154 214 157 218" stroke-width="1.8" fill="none"/>
+ <g transform="translate(20 26) scale(.80)"><g class="chief-pencil">
+  <path d="M29 218 41 191 151 60Q156 57 162 63L165 69 51 200Z" fill="white" stroke-width="3.2"/>
+  <path d="M42 191 145 67 157 76 51 199 48 194 44 195Z" fill="#111" stroke="none"/>
+  <path d="M28 219 34 205 40 209Z" stroke-width="1.4" stroke="#fff" fill="#111"/>
+  <path d="M47 191 144 74M54 191 151 76" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="butt"/>
+  <path d="M143 71 154 80M146 67 158 75M151 62 162 70M42 190 44 196 48 195 51 200" stroke-width="1.65" fill="none"/>
+  <path d="M152 60Q155 56 162 62L165 68Z" fill="#111" stroke-width="1.5"/>
+ </g></g>
+ <g class="ed-pinch">
+  <path d="M79 150C74 154 63 153 61 143Q60 136 67 125L81 109Q85 104 95 105C108 107 122 111 128 119L139 136 127 157 105 135 92 129Z" fill="white" stroke-width="4.1"/>
+  <path d="M64 143Q69 151 76 144L87 127 96 121 126 134 131 149 98 131 92 128 83 142 76 151Z" fill="url(#ed-dots)" stroke="none"/>
+  <path d="M66 141Q66 134 72 131L80 134 77 143Q71 151 66 145ZM84 125 88 120M90 120 94 118M109 116 114 117M111 121 115 124" stroke-width="1.65" fill="none"/>
+  <path d="M80 147 88 130 96 125 109 133 103 135 94 131 90 133Z" fill="#111" stroke="none"/>
+  <path d="M157 164Q151 148 137 141L111 129C100 123 91 130 93 140Q95 153 110 157L123 166C130 176 121 186 129 202" fill="#fff" stroke-width="4.1"/>
+  <path d="M114 157Q126 160 138 159L139 165Q130 177 137 194L130 200 126 185 124 167Z" fill="url(#ed-dots)" stroke="none"/>
+  <path d="M97 140Q95 133 101 131L114 136Q114 142 107 147L100 145Z" fill="#eee" stroke-width="1.7"/>
+  <path d="M115 148 120 142M118 151 122 147M147 155 150 162M136 168Q131 182 136 189M141 189 145 180" fill="none" stroke-width="1.95"/>
+  <path d="M103 153 118 158Q128 157 130 160L125 162Q132 165 133 171L128 184 126 173 122 166 108 157Z" fill="#111" stroke="none"/>
+ </g>
+</g>`
+// Thumb raised from its saddle joint. Four bent fingers sit at different
+// depths across the palm. The index overlaps the toe of the thumb.
+const approval=`<g class="chief-pose ed-approve">
+ <path d="M109 242Q107 223 93 215L74 201 70 147Q93 112 113 110L142 115Q165 127 159 165L153 190C152 204 159 211 169 227L148 245Z" fill="#fff" stroke-width="4.7"/>
+ <g class="ed-thumb">
+  <path d="M86 131 98 114C106 99 102 88 97 75Q92 64 96 57C103 47 117 53 123 63Q130 73 130 89L136 103 148 122Q157 135 156 149" fill="white" stroke-width="4.2"/>
+  <path d="M116 59Q125 70 125 87L134 110Q142 118 147 134L145 139 133 123 127 116 128 132 109 138 112 118Q125 106 115 96L120 96 117 85 119 74Z" fill="url(#ed-dots)" stroke="none"/>
+  <path d="M96 61Q100 56 105 58L109 70 99 72M104 78Q110 77 113 74M106 83 109 82M125 88 121 89M111 104Q115 106 117 109M126 111 125 116" fill="none" stroke-width="1.85"/>
+  <path d="M102 91Q108 89 113 87L109 92Q112 102 106 112L101 121 93 123 102 105Z" fill="#111" stroke="none"/>
+ </g>
+ <path d="M81 195Q113 177 117 151L112 131 129 130Q117 145 143 166L135 183 145 175 135 204 143 201 127 221 155 211 166 226 123 239 112 221Z" stroke="none" fill="url(#ed-dots)"/>
+ <path d="M72 184 98 172 109 136 120 132Q111 157 133 156Q118 158 121 172L127 168 110 200 126 191Q120 210 103 210L121 221 109 219 97 215 82 203Z M149 190Q146 207 156 214L139 220 154 219 165 227 119 239 115 224 128 229 123 225 142 211Z" fill="#111" stroke="none"/>
+ <path d="M87 183C75 192 81 201 95 210L113 211Q122 209 121 200Q120 193 108 189L97 182" fill="white" stroke-width="3.7"/>
+ <path d="M71 157C58 162 59 179 69 188L89 197 109 195Q122 194 120 183Q120 174 107 174L96 170Z" fill="white" stroke-width="3.9"/>
+ <path d="M69 134Q56 134 53 146L55 159Q58 168 71 170L91 176 110 175C123 173 126 157 110 153L88 145Z" fill="white" stroke-width="4"/>
+ <path d="M60 139Q52 122 66 116Q76 112 87 114L108 118 120 125Q129 135 120 144L110 147 89 142 76 143Q68 144 60 139Z" fill="white" stroke-width="4.25"/>
+ <path d="M60 128Q68 137 83 135L109 140 119 137 117 143 108 146 89 141 67 142 60 138ZM57 149Q62 160 81 162L104 167 117 165 112 172 90 175 63 167ZM67 175 82 186 113 187 116 191 98 195 88 195 69 186ZM91 200 101 205 119 204 114 209 96 208Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M95 121 92 125M91 126 88 132M75 117 72 119M71 124 68 128M80 148 76 154M76 158 74 161M85 175 82 181M93 199 93 202M105 127Q116 125 119 131L117 138 107 138 100 135ZM101 157Q114 155 115 162L111 168 100 167 97 163ZM103 178Q112 177 115 182L112 187 101 188M108 198 115 199 116 204 109 206" stroke-width="1.6" fill="none"/>
+ <path d="M134 146Q142 149 146 161M146 165 146 171M126 180 122 185M103 215 118 218M146 211 140 215" fill="none" stroke-width="2"/>
+</g>`
+
+// The stop sign shows his right palm. Read left to right: the little,
+// ring, middle and index fingers. The thumb fans out towards his face.
+const halt=`<g class="chief-pose ed-halt">
+ <path d="M109 245Q108 227 91 215C70 204 58 184 49 161L38 129 21 97C15 84 26 77 34 88Q40 96 46 107L57 120 44 77 37 51C35 39 48 34 55 46L66 73 78 103 76 68 75 36C75 23 88 21 93 31L98 61 103 101 109 75 115 51C118 39 132 39 134 51L133 64 126 102 125 123Q128 145 137 138L147 125Q157 115 169 121C177 125 171 134 165 142L158 157 153 179 151 197Q153 211 169 226L142 248Z" fill="#fff" stroke-width="4.6"/>
+ <path d="M25 89 41 119 53 144 58 136 51 122 41 108 33 94ZM44 48 58 87 67 114 75 124 82 121 76 104 72 108 57 72 46 44ZM83 32 88 70 91 108 98 118 103 101 95 100 91 62 89 36ZM126 47 120 77 116 104 119 123 126 125 125 102 132 60 130 46Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M36 103 46 118 54 128 50 125 44 127 50 131 49 138 44 127ZM57 119 64 125 65 115 68 115 67 130 59 132ZM74 94 80 109 78 115 84 117 87 110 83 103 81 90 80 113ZM100 80 105 102 111 89 107 111 111 119 104 115 99 120Z" fill="#111" stroke="none"/>
+ <path d="M32 105 37 102M39 118 44 115M51 70 58 68M58 91 66 88M61 94 69 94M82 58 91 57M83 80Q87 77 95 79M87 83 96 84M117 69 126 72M112 94 123 96M111 98 118 101M54 141 60 137M67 130 76 127M87 121 98 122M108 116 120 121" stroke-width="1.75" fill="none"/>
+ <path d="M53 147 72 144 86 145Q99 141 119 144L99 150Q88 164 99 182L105 192 109 172 127 145 137 142 126 161 120 176 120 196 129 205 134 204 144 190Q141 206 151 215L165 226 119 238 109 220 97 213Q75 198 63 174L91 198 83 180 72 169 79 168 71 158Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M53 148Q71 145 89 154L108 172Q91 158 78 155ZM88 144Q111 130 126 140L113 137ZM78 165Q93 161 99 164L87 165ZM103 183Q113 156 132 141L122 154Q112 165 103 183ZM77 190Q91 207 112 211L104 200 126 214 136 214 143 209 138 218 149 216 163 227 116 239 108 220 95 213ZM160 130 168 124Q171 127 164 134L154 145Z" fill="#111" stroke="none"/>
+ <path d="M82 135Q92 139 103 136M87 185 98 194M69 166 76 173M89 168 95 167M114 191Q117 202 126 205M135 151Q142 149 146 144M149 152 153 149M138 185 137 191M106 215 114 218M117 224 126 225" stroke-width="1.85" fill="none"/>
+</g>`
+// One finger up for the deadline, with the other three folded diagonally.
+const pointing=`<g class="chief-pose ed-point">
+ <path d="M109 243 102 218Q76 207 67 180L67 139 89 118Q104 107 122 111C145 114 153 131 155 150L156 186Q154 202 167 228L144 246Z" fill="white" stroke-width="4.45"/>
+ <g class="ed-index">
+  <path d="M92 126 89 96Q85 78 86 63L85 42C86 26 103 26 107 39L111 63 116 85 123 114 129 130" stroke-width="4.3" fill="white"/>
+  <path d="M89 40Q94 36 98 39L100 52Q94 57 90 53M91 59 98 58M87 64 94 63M94 85 102 81M95 89 100 87M104 68 108 66M109 94 112 91" stroke-width="1.75" fill="none"/>
+  <path d="M104 50 105 66 102 69 109 86 107 100 111 118 105 126 122 124 113 85 111 87Z" stroke="none" fill="url(#ed-dots)"/>
+  <path d="M87 67 94 64 91 70 94 80 91 82ZM90 97 100 89 95 97 99 120 93 118Z" fill="#111" stroke="none"/>
+ </g>
+ <path d="M71 153 93 124 130 133 157 171 145 197 148 208 140 213 155 214 164 229 121 240 104 219 76 199Z" stroke="none" fill="url(#ed-dots)"/>
+ <path d="M78 165 109 138 130 154 123 178 114 197 121 195Q115 213 101 211L128 224 116 224 122 236Q111 233 104 218L76 197ZM140 219 157 208 165 225 137 229 145 224Z" fill="#111" stroke="none"/>
+ <path d="M76 161Q59 177 75 193L88 203Q93 208 105 202C113 196 101 179 98 174Z" fill="white" stroke-width="3.75"/>
+ <path d="M61 136 55 154Q53 163 63 174L83 188Q94 193 101 184C104 178 93 165 89 157L83 139Z" fill="white" stroke-width="3.85"/>
+ <path d="M68 149Q60 144 64 131L69 119Q73 110 84 113L95 119 102 133 115 151C122 164 114 173 103 170L86 158Z" fill="white" stroke-width="3.9"/>
+ <path d="M67 137Q84 150 88 150L113 158 114 165 105 168 84 157 70 149ZM58 157 78 171 94 180 93 187 81 185 61 168ZM71 181 86 191 105 196 98 204 86 201 76 192Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M72 124Q79 128 83 130M73 130 79 133M74 155 71 159M91 165Q100 173 97 181L91 183 83 177ZM92 192Q100 190 103 197L98 201 91 201M77 180 74 184M91 151 89 156" stroke-width="1.6" fill="none"/>
+ <path d="M151 137Q145 119 128 116L110 119 90 128C74 138 89 152 104 151L122 148Q142 160 130 184L126 194" stroke-width="4.05" fill="white"/>
+ <path d="M86 138Q91 143 100 141L109 136 123 134Q145 141 148 160L142 183 136 185Q142 162 125 147L108 149Q89 153 86 138Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M89 135Q90 132 101 129L108 137Q99 144 90 141ZM113 130 116 136M117 129 121 131M132 138 137 142M125 158 127 166M141 183 139 189M121 202 130 197M126 210 130 207" fill="none" stroke-width="1.7"/>
+</g>`
+
+// A foreshortened fist. The thumb comes from the side of the index and
+// crosses the first two curled fingers, the heel is tipped towards camera.
+const clenched=`<g class="chief-pose ed-fist">
+ <path d="M110 244 100 216Q79 200 68 187L53 158 80 120 145 129 159 155 153 188Q149 205 168 227L142 249Z" fill="white" stroke-width="4.5"/>
+ <path d="M79 184 99 139 133 132 153 178 145 201 151 215 163 228 121 239 104 215Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M73 175 92 185 117 160 140 153 131 178 116 191 101 195 110 203 100 201 123 219 131 213 137 217 151 211 163 226 116 239 104 216 78 195Z" stroke="none" fill="#111"/>
+ <path d="M63 121Q47 120 44 134L44 154 52 171 68 180Q82 183 87 172L77 147Z" fill="white" stroke-width="4"/>
+ <path d="M90 105 76 103Q66 101 61 113L63 137 74 158 78 171Q84 185 99 180L106 173 99 121Z" fill="white" stroke-width="4.1"/>
+ <path d="M119 97Q115 89 103 91L96 93Q86 95 85 107L89 131 102 155Q111 174 125 166L134 154Z" stroke-width="4.1" fill="white"/>
+ <path d="M113 112Q109 96 119 91L131 88Q143 87 147 101L154 119 153 151 129 157 126 143Z" stroke-width="4.2" fill="white"/>
+ <path d="M49 139 57 156 65 165 78 167 76 176 68 179 53 169 47 154ZM65 116 75 143 96 161 99 176 90 179 82 173 76 155 65 135ZM90 111 99 130 123 149 119 165 110 162 96 142ZM117 108 128 124 151 113 141 135 132 145Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M47 136 55 131M52 144 59 142M69 122 77 118M70 127 80 124M95 110 104 106M95 115 101 114M121 103 133 98M127 105 134 103M67 169 76 169 76 174 69 176M86 160 95 160 98 172 91 174 85 167M112 148 122 143 127 154 118 160 114 157" fill="none" stroke-width="1.7"/>
+ <path d="M153 188Q169 168 159 140C156 127 143 118 133 120L112 124 94 135Q86 140 90 148C95 158 112 154 117 152L130 148C138 152 131 165 135 175L141 185" stroke-width="4.1" fill="white"/>
+ <path d="M94 145 113 142 125 135 139 135Q151 143 148 165L144 178Q133 171 137 164L133 151 129 146 107 153 99 152Z" fill="url(#ed-dots)" stroke="none"/>
+ <path d="M93 142Q93 138 104 133L112 141Q108 148 94 147ZM116 132 120 137M120 129 123 132M141 129 148 134M150 142Q155 150 153 155M145 169 142 174M116 185 123 182M131 192 139 193M130 200 141 196" fill="none" stroke-width="1.95"/>
+</g>`
+
+const frontArm=`<g class="chief-elbow">
+ ${rolledSleeve}
+ <g class="chief-wrist">${writing}${approval}${pointing}${clenched}${halt}</g>
+ ${cuffFront}
+</g>`
 
 export function chief(){
  return `<svg class="chief-portrait" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" stroke="#101010" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-  ${office}${gestures}<g class="chief-body">${shirt}${face}${pencil}</g>${extras}
+  ${office}${bursts}<g class="chief-body">${shirt}${copyArm}${face}${frontArm}</g>${extras}
   <path d="M0 294H520V300H0Z" fill="#111" stroke="none"/>
  </svg>`
 }

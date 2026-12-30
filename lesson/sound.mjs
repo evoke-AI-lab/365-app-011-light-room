@@ -1,11 +1,19 @@
 import { reels } from './reels.mjs'
 
-// 128 positive samples plus a sign bit. Expanding the clips synchronously
-// avoids network requests and decoder or voice dependencies at first contact.
+// Preserve the original companded impacts and the 24 kHz voice masters.
+// Expand each clip once, on demand. No network or installed voice is needed.
 const curve=Float32Array.from({length:256},(_,i)=>
  (i<128?1:-1)*(2**((i&127)*8/127)-1)/255)
-export function unpack(pcm){
- return Float32Array.from(atob(pcm),c=>curve[c.charCodeAt(0)])
+export function unpack(pcm,rate=16000){
+ const bytes=atob(pcm)
+ if(rate===16000)return Float32Array.from(bytes,c=>curve[c.charCodeAt(0)])
+ if(rate!==24000||bytes.length%2)throw new RangeError('Invalid desk recording')
+ const samples=new Float32Array(bytes.length/2)
+ for(let i=0,j=0;i<samples.length;i++,j+=2){
+  const littleEndian=bytes.charCodeAt(j)|(bytes.charCodeAt(j+1)<<8)
+  samples[i]=((littleEndian<<16)>>16)/32768
+ }
+ return samples
 }
 
 const modes=['voice','impact','silent']
@@ -51,8 +59,8 @@ export function newsroomSound(){
    stop(false)
    const clip=reels[key]
    if(!buffers.has(key)){
-    const samples=unpack(clip.pcm)
-    const b=ctx.createBuffer(1,samples.length,16000)
+    const samples=unpack(clip.pcm,clip.rate)
+    const b=ctx.createBuffer(1,samples.length,clip.rate)
     b.getChannelData(0).set(samples)
     buffers.set(key,b)
    }

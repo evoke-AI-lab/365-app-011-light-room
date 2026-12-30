@@ -189,6 +189,10 @@ Source data and Peer review both offer an editable challenge. A partner opens it
 
 The illustrated editor, blinds, rotary phone, print effects, stamps and animation are original. The 1980s newsroom is a visual setting. The edition is dated 11 January 2027 and each story gives the dates of its records. All clips ship with the lesson. The game uses no microphone, speech service or model. Sound preferences last for this session only and do not enter student files.
 
-製作時以本機快取的 [Canto-TTS-Nano](https://huggingface.co/typangaa/canto-tts-nano) 自生預設聲線朗讀十一句原創粵語對白，再剪輯、調整節奏與音色，加入短室內回聲。來源模型版本為 fe17418a293d9be85685ddf750b0cfef9c88abb4，模型說明列明 Apache 2.0 及預設語音的自生方式。沒有採用真人參考錄音。兩款印章的撞擊、橡膠回彈和機械餘震均由波形及短促噪聲合成。沒有使用音樂。
+本作為虛構總編撰寫十一句粵語對白。製作時在獲授權的 ElevenLabs 訂閱下，使用公用聲庫「Wognlee - Casual」及 `eleven_v4` 模型，以粵語 `yue` 預先配音。沒有上載真人參考錄音、學生資料或自建聲線。配音檔以 24 kHz、16 位元、單聲道 PCM 收錄。製作時只調校各句的整體音量和剪接空白，保留說話的聲調、語速及呼吸。編輯室內的鉛筆、稿紙和雙手分層繪製。口型按錄音節奏每秒對應十六格。選用減少動態時，表情和手勢保持靜止，聲音選項仍然有效。
 
-The eleven original Cantonese lines use the cached Canto-TTS-Nano checkpoint above. Its Apache 2.0 model card documents its own self-generated default voice. No reference recording of a person was used. Direction, editing, timing, timbre, short room reflections and the two mechanical stamp sounds were made locally. No model weights, library code or music ship in the audio. The game expands the embedded 16 kHz mono clips in `lesson/reels.mjs`. Each mouth track is sampled at 16 poses per second. Reduced motion keeps the still reaction and audio.
+兩款印章保留原來的 16 kHz 撞擊、橡膠回彈及機械餘震聲，由波形及短促噪聲合成。遊戲只內置本課所用的成品聲音，沒有音樂、模型、服務憑證或錄音功能。語音的使用受製作時的 ElevenLabs 服務條款和聲庫授權約束。
+
+Eleven original Cantonese lines for the fictional chief were produced under an authorised ElevenLabs subscription with the public library voice Wognlee - Casual, model `eleven_v4` and language `yue`. No reference recording, student data or custom voice was supplied. The lesson contains the finished performances as 24 kHz mono 16-bit PCM. Editing was limited to line levels and silence. The recordings retain the original rhythm, pitch and breaths. Separate layers animate the pencil, galley and hands. Six mouth shapes follow each line at 16 frames per second. Reduced motion leaves the gesture and expression in place and keeps the sound controls available.
+
+The two original 16 kHz impact sounds combine synthetic waveforms and noise for contact, rubber rebound and mechanical return. No music, model, credentials or recording tools are included. Voice use is subject to the ElevenLabs terms and voice-library permissions in effect at production.
