@@ -3,12 +3,8 @@
 export type Locale = 'zh-HK' | 'en'
 
 const zhHK = {
+  loading: '正在準備課堂材料…', loadFailed: '未能載入課堂材料，請檢查連線。', retry: '重新載入', needsJs: '請啟用 JavaScript 再試。',
   back: '返回 {brand}',
-  loading: '正在準備課堂材料…',
-  needsJs: '請啟用 JavaScript，再重新載入。',
-  loadFailed: '課堂材料未能載入。請檢查連線或重新由入口網站開啟。',
-  retry: '重新載入',
-  starter: '這是開發範本。請先完成實際活動及測試，再加入課堂目錄。',
   credit: 'AI 額度 剩 {percent}%',
   source: '在 GitHub 查看原始碼',
   newTab: '（在新分頁開啟）',
@@ -16,15 +12,19 @@ const zhHK = {
   send: '傳送',
   stop: '停止',
   answer: '回應',
-  creditExhausted: '免費額度已用完',
+  aiCheck: 'AI 可能會出錯，使用前請先核對。',
+  noCredit: '你現在沒有可用的 AI 額度',
+  creditPage: '查看你的額度和原因',
   copyApp: '你可以在 GitHub 複製這個 App，用自己的 AI 服務（網址、金鑰和模型）執行。',
   aiPaused: 'AI 暫時停用',
-  aiPausedWhy: '本網站這個月的免費 AI 預算已經用完，下個月會恢復。',
+  aiPausedWhy: '本網站這個月的 AI 預算已經用完，下個月會恢復。',
+  aiOff: '這裏尚未開通 AI。',
+  answerUnusable: 'AI 的回應不完整或不合用，請再試一次。',
   rateLimited: '太頻密，請稍後再試',
   usageUnavailable: '用量服務暫時未能使用，請稍後再試。',
   accountInactive: '這個帳戶已停用。',
   reload: '登入已過期，請重新載入頁面。',
-  invalidPrompt: '請輸入 1 至 4000 字。',
+  checkInput: '請檢查你輸入的內容：可能沒有填寫，或者太長。',
   error: '出現問題，請再試一次。',
   openFrom: '請由 {brand} 進入',
   openLink: '前往 {brand} 打開這個 App',
@@ -34,12 +34,8 @@ const zhHK = {
 export type Key = keyof typeof zhHK
 
 const en: Record<Key, string> = {
+  loading: 'Preparing the activity…', loadFailed: 'Check the connection and try again.', retry: 'Reload', needsJs: 'Enable JavaScript and try again.',
   back: 'Back to {brand}',
-  loading: 'Preparing the activity…',
-  needsJs: 'Enable JavaScript and reload the page.',
-  loadFailed: 'Could not load the activity. Check the connection or reopen it from the portal.',
-  retry: 'Reload',
-  starter: 'Development starter. Complete and test the activity before adding it to a class catalogue.',
   credit: 'AI credit {percent}% left',
   source: 'View the source on GitHub',
   newTab: ' (opens in a new tab)',
@@ -47,15 +43,19 @@ const en: Record<Key, string> = {
   send: 'Send',
   stop: 'Stop',
   answer: 'Answer',
-  creditExhausted: 'Your free AI credit is used up',
+  aiCheck: 'AI can be wrong. Check the answer before you use it.',
+  noCredit: 'You have no AI credit to use at the moment',
+  creditPage: 'See your credit, and why',
   copyApp: 'You can copy this app from GitHub and run it with your own AI service (its address, key and model).',
   aiPaused: 'AI is paused for now',
-  aiPausedWhy: 'This site\'s free AI budget for this month is used up; it comes back next month.',
+  aiPausedWhy: 'This site\'s AI budget for this month is used up; it comes back next month.',
+  aiOff: 'AI is not switched on here yet.',
+  answerUnusable: 'The AI\'s answer was incomplete or could not be used. Please try again.',
   rateLimited: 'Too many requests. Please try again shortly.',
   usageUnavailable: 'The usage service is not available at the moment. Please try again shortly.',
   accountInactive: 'This account is not active.',
   reload: 'Your session has expired. Please reload the page.',
-  invalidPrompt: 'Please type between 1 and 4000 characters.',
+  checkInput: 'Please check what you entered: something is missing or too long.',
   error: 'Something went wrong. Please try again.',
   openFrom: 'Please open this app from {brand}',
   openLink: 'Open this app from {brand}',
@@ -81,6 +81,74 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
 // The two languages of the shared desk and the authored task prompts.
 export const dd365Texts = {
   'zh-HK': {
+    leadIn: '課堂安排',
+    clarify: '學生卡住時',
+    exitCheck: '離堂前',
+    planExtra: '按時長帶領、追問及評估',
+    overlayTrial: '開啟疊圖實驗',
+    notebookName: '我的練習',
+    bookName: '插圖冊',
+    practiceHint: '插圖冊與練習答案分開儲存。核對和解析不會傳給老師。',
+    numberScope: '派題會帶入這組數值。筆畫、練習和答案不會傳送。',
+    customActivity: '按題目所示的數值推算，只改一項數值再比較。',
+    storyName: '紙偶故事',
+    filmName: '剪接室電影',
+    storySeparate: '故事和電影分開儲存。請返回相應的片場開啟作品。',
+    alsoOpen: '還有另一份作品未儲存',
+    evidenceFull: '證據欄空間不足。請先縮短原有文字。',
+    useReading: '帶入這次觀察',
+    quick: '回答',
+    lab: '探究',
+    labTitle: '我的探究',
+    lessonPlan: '教師教案',
+    planPrint: '預覽及下載教案',
+    coaching: '帶領方法',
+    tryLocal: '另開學生頁試做',
+    openPrompt: '回到題目',
+    drafts: '尚未儲存的回答',
+    myTask: '老師的題目',
+    otherStep: '切換題目',
+    optional: '選填',
+    moreEvidence: '補充做法和證據',
+    returnFile: '請經老師指定的渠道交回這份 PDF。',
+    checkProject: '請到「下載項目」查看最新的作品檔。若已取消，請重新儲存。',
+    checkResponse: '請先在「下載項目」找到這份功課 PDF。取消了下載？請再試一次。',
+    confirmed: '已找到作品檔',
+    confirmPdf: '已找到這份 PDF',
+    stillWorking: '尚未儲存',
+    checked: '已確認保留這個版本。',
+    returnNotice: '請將這份 PDF 交給老師。',
+    noAuto: '離開前請儲存進度。下次按「開啟舊作」選取作品檔。',
+    privateReturn: '只會下載這一題的回答。其他題目的草稿保留在本頁。',
+    startHere: '開始試驗',
+    labWrite: '記下發現',
+    typeGame: '遊戲',
+    typeStudio: '創作實驗',
+    typeTool: '學習工具',
+    typeLab: '探究實驗室',
+    caseLabel: '題號',
+    answersOnly: '作品和功課分開儲存。',
+    checkEdit: '這份回答有新改動，請重新下載。',
+    again: '稍後確認',
+    reviewOnly: '這份功課只供閱讀比較。',
+    privateSave: '作品檔留給自己，下次可在這裏繼續。',
+    pendingHint: '尚有未儲存的內容。離開前請保留最新版本。',
+    typedTask: '以下是舊作的題目，活動畫面維持不變。',
+    outOfStep: '另一個題目',
+    legacyPrompt: '舊作沒有題目。開啟後請核對目前題目。',
+    assignmentNote: '學生頁會固定顯示這一步。投影轉頁不會替學生更改功課。',
+    previewTitle: '列印預覽',
+    printBack: '返回',
+    saveHTML: '下載 HTML',
+    noPrint: '未能開啟列印視窗。請直接下載 PDF。',
+    printHint: '可直接下載圖像版 PDF。如需選取文字，請下載 HTML 或使用系統列印。',
+    systemPrint: '系統列印',
+    savePDF: '下載 PDF',
+    pdfError: '未能建立 PDF。請下載 HTML，以瀏覽器開啟後列印。',
+    moveHere: '轉至本頁',
+    moveHint: '將投影移至本頁，保留步驟、計時及筆畫。',
+    circleTopic: '預設課題 · 圓與直線（弦長）',
+    presetScope: '按目前題號的原始設定派題。自訂數值、筆畫和學生答案會留在本頁。',
     graphics: '繪圖方式',
     flat: '另開輕量版',
     depth: '另開立體版',
@@ -104,7 +172,7 @@ export const dd365Texts = {
     disabled: '目前沒有可以復原的步驟。',
     original: '原有工具',
     files: '檔案',
-    desk: '教學',
+    desk: '教師備課',
     close: '關閉',
     return: '返回活動',
     done: '完成',
@@ -113,9 +181,9 @@ export const dd365Texts = {
     frameOnly: '課堂工具已切換為繁體中文，原有教材保留原文。',
     fullLang: '已切換至繁體中文。',
     room: '教師桌',
-    plan: '備課',
+    plan: '教案',
     send: '派題',
-    review: '看回應',
+    review: '看功課',
     team1: '個人',
     team2: '二人一組',
     team3: '小組',
@@ -149,7 +217,7 @@ export const dd365Texts = {
     question: '本節問題',
     penHint: '在題目上畫線，或點選起點和終點。切換步驟後可返回查看。',
     presentHint: '投影只顯示預設題目和課堂筆畫。請在返回教學頁前停止分享螢幕。',
-    blocked: '視窗未能開啟。請選「在本頁投影」。',
+    blocked: '視窗未能開啟。請選「投影題目」在本頁投影。',
     onPage: '結束後返回本頁活動。',
     showWork: '示範目前作品',
     showWorkHint: '這會顯示作品現有內容。請先檢查姓名、相片和答案。',
@@ -157,63 +225,67 @@ export const dd365Texts = {
     more: '教學提示與資料',
     expected: '學習成果',
     check: '課前留意',
-    choose: '選擇開場步驟',
-    handout: '下載任務紙',
-    print: '列印或另存 PDF',
+    choose: '指定學生步驟',
+    handout: '另存網頁版任務紙',
+    print: '預覽任務紙與 PDF',
     assignBody: '學生開啟後會看見所選步驟，然後進入相同的活動示例。',
     link: '複製題目連結',
     qr: '學生題目二維碼',
-    noLink: '這個版本只在本機使用。請投影題目或下載任務紙交給學生。',
-    noState: '連結只包含預設步驟，不會傳送目前作品、姓名或答案。學生仍須有權使用學校入口。',
+    noLink: '本機版可另開學生頁試做，或下載任務紙。其他裝置請使用學校入口。',
+    noState: '只分享活動、題號和步驟。學生不會看到這裏的作品或回答。',
     copied: '已複製題目連結。',
     selectLink: '請複製已選取的網址。',
     openTask: '開始活動',
     safety: '不含作答資料',
-    taskHint: '活動後，在「檔案」開啟「學習卡」，寫下自己的發現。',
-    filesTitle: '作品與學習卡',
-    work: '目前作品',
-    continue: '繼續編輯',
-    save: '下載工作檔',
-    open: '開啟工作檔',
-    solo: '課堂紀錄',
-    card: '學習卡',
-    cardHint: '寫下觀察，下載後交給老師。',
-    fileHint: '工作檔和學習卡用途不同。離開前請另存所需檔案。',
-    noFile: '目前畫面可另存學習卡。',
-    tip: '只保留在這個分頁，不會自動交給老師。',
-    safe: '毋須填寫姓名。請避免寫入個人資料。',
-    a0: '我的想法',
-    a1: '我做了甚麼',
-    a2: '我的證據',
-    ph0: '我原先認為……',
-    ph1: '我改動了……',
-    ph2: '我觀察到……因此……',
-    openCard: '開啟學習卡',
-    downloadCard: '下載學習卡',
-    printCard: '列印學習卡',
-    workCard: '交給老師的檔案為 .dd365card。原有作品請另存工作檔。',
-    nothing: '請先寫下一項觀察。',
-    wrong: '這份學習卡不適用。請核對作品編號、活動和檔案內容。',
-    replace: '用檔案取代現有學習卡？',
-    replaceHint: '目前這張學習卡的內容將會被取代，課堂作品維持不變。',
+    taskHint: '先完成活動，再按「回答」寫下發現。下載功課 PDF 後，按老師指定的方法交回。',
+    filesTitle: '我的作品與功課',
+    work: '匯出作品',
+    continue: '留給自己，下次繼續',
+    save: '儲存進度',
+    open: '開啟舊作',
+    solo: '交給老師',
+    card: '回答與交功課',
+    cardHint: '看題目，寫下發現，下載功課 PDF。',
+    fileHint: '作品檔可在這裏重新編輯，可能包含私人資料。功課 PDF 只收錄題目和回答。',
+    noFile: '這個活動可下載書面回答。',
+    tip: '本頁不會自動儲存或交功課。',
+    safe: '請勿填寫姓名或個人資料。',
+    a0: '我的回答',
+    a1: '我怎樣試',
+    a2: '我看到的證據',
+    ph0: '我認為……因為……',
+    ph1: '我試過……',
+    ph2: '我看到……',
+    openCard: '開啟之前的回答',
+    downloadCard: '下載功課 PDF',
+    printCard: '預覽',
+    workCard: '請自行將原來的 PDF 交給老師。它不包含相片、錄音或可編輯的作品。',
+    numberedCard: 'Safari 加上編號的副本（如 .dd365card-2）可直接開啟，毋須改名。',
+    nothing: '請先寫下你的回答。',
+    wrong: '請選取本活動下載的功課 PDF 或舊版回答檔。',
+    replace: '取代這一題的回答？',
+    replaceHint: '未儲存的文字將被取代。其他題目和作品不會改變。',
     confirm: '確認取代',
     ready: '已建立下載，請檢查下載資料夾。',
-    opened: '已開啟本作品的學習卡。',
-    reviewTitle: '比較同一題的回應',
-    collect: '開啟學生學習卡',
-    moreCards: '加入學習卡',
-    how: '請學生從「檔案」下載學習卡，經學校原有渠道交回。可一次選取多份檔案，在本機並排閱讀。',
-    accepts: '只讀取本活動的 .dd365card，每次課堂最多 50 份。關閉分頁後清除。',
+    opened: '已開啟回答。',
+    reviewStudents: '比較學生的回答',
+    unrecordedPrompt: '這份舊作沒有記錄題目。',
+    restoreStepHint: '將開啟以下題目和回答。活動畫面維持不變。',
+    reviewTitle: '比較學生的回答',
+    collect: '開啟學生功課',
+    moreCards: '再加入',
+    how: '學生按「回答」下載功課 PDF，經學校原有渠道交回。可直接閱讀 PDF，或一次選取多份在這裏比較。',
+    accepts: '可讀取本活動的原始功課 PDF 和舊版回答檔，最多 50 份。列印或轉存後的 PDF 只能閱讀。關閉分頁後清除。',
     loaded: '已讀取',
     omit: '未能加入',
-    badGroup: '只接受本活動的有效學習卡。請核對檔案、大小和數量。',
+    badGroup: '請核對活動和檔案。每次最多 50 份，請使用原始功課 PDF。',
     clearGroup: '清除這批回應',
     areYouSure: '從本頁清除全部回應？',
     stillThere: '原來下載的檔案不會刪除。',
     clear: '清除',
     blank: '未填寫',
     side: '選兩份並排閱讀',
-    response: '學習卡',
+    response: '回答',
     prevCard: '上一份',
     nextCard: '下一份',
     error: '這個操作暫時未能使用，請查看原有工具。',
@@ -225,7 +297,7 @@ export const dd365Texts = {
     guide: '操作說明',
     shortcuts: '投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。',
     fileClass: '下載及分享',
-    report: '學習卡摘要',
+    report: '功課摘要',
     take: '用此步驟開始',
     join: '學生預覽',
     manual: '返回教師桌',
@@ -234,6 +306,74 @@ export const dd365Texts = {
     tag: '課堂',
   },
   en: {
+    leadIn: 'How to run it',
+    clarify: 'If pupils get stuck',
+    exitCheck: 'Before pupils leave',
+    planExtra: 'Pacing, prompts and assessment',
+    overlayTrial: 'Open overlay experiment',
+    notebookName: 'My practice',
+    bookName: 'Diagram book',
+    practiceHint: 'Save diagram books and practice answers separately. Checking and explanations stay private.',
+    numberScope: 'The task includes these values. Drawings, practice and answers stay private.',
+    customActivity: 'Use the values on this question. Change one variable at a time.',
+    storyName: 'Puppet story',
+    filmName: 'Edited film',
+    storySeparate: 'Save the story and edited film separately. Open each in the studio where you made it.',
+    alsoOpen: 'Another project still needs saving',
+    evidenceFull: 'Shorten your existing evidence to make room.',
+    useReading: 'Include this observation',
+    quick: 'Answer',
+    lab: 'Explore',
+    labTitle: 'My investigation',
+    lessonPlan: 'Teaching plan',
+    planPrint: 'Preview lesson plan',
+    coaching: 'How to lead',
+    tryLocal: 'Try in a student tab',
+    openPrompt: 'Back to question',
+    drafts: 'Unsaved responses',
+    myTask: 'My task',
+    otherStep: 'Change question',
+    optional: 'Optional',
+    moreEvidence: 'Add method and evidence',
+    returnFile: 'Return this PDF through your usual school channel.',
+    checkProject: 'Check Downloads for the latest project. Save again if you cancelled.',
+    checkResponse: 'Find this PDF in Downloads. If you cancelled, try again.',
+    confirmed: 'I found the file',
+    confirmPdf: 'I found the PDF',
+    stillWorking: 'Unsaved',
+    checked: 'This copy is confirmed.',
+    returnNotice: 'Now send the file to your teacher.',
+    noAuto: 'Save before leaving. Use Open project next time.',
+    privateReturn: 'Only this question is downloaded. Other drafts stay in the tab.',
+    startHere: 'Try it',
+    labWrite: 'Record a finding',
+    typeGame: 'Game',
+    typeStudio: 'Creative studio',
+    typeTool: 'Learning tool',
+    typeLab: 'Learning lab',
+    caseLabel: 'Case',
+    answersOnly: 'Project and response are saved separately.',
+    checkEdit: 'The response changed. Download a new copy.',
+    again: 'Later',
+    reviewOnly: 'Review only.',
+    privateSave: 'Keep the project file for your next visit.',
+    pendingHint: 'Save your latest changes before leaving.',
+    typedTask: 'Showing the prompt from a saved response. The activity stays as it was.',
+    outOfStep: 'Different question',
+    legacyPrompt: 'This old file has no question. Verify the current task after opening.',
+    assignmentNote: 'Student tabs keep the assigned step when the board advances.',
+    previewTitle: 'Print preview',
+    printBack: 'Back',
+    saveHTML: 'Save HTML',
+    noPrint: 'Could not open a print dialog. Save the PDF instead.',
+    printHint: 'The PDF is an image. For selectable text, save HTML or use system print.',
+    systemPrint: 'Print',
+    savePDF: 'Save PDF',
+    pdfError: 'Could not create a PDF. Open the saved HTML in a browser to print it.',
+    moveHere: 'Move here',
+    moveHint: 'Move the board here with its step, timer and marks.',
+    circleTopic: 'Preset · Circle and line (chord length)',
+    presetScope: 'Assigns the original case. Custom values, drawing and responses stay here.',
     graphics: 'Rendering',
     flat: 'Open a lighter view',
     depth: 'Open the 3D view',
@@ -257,7 +397,7 @@ export const dd365Texts = {
     disabled: 'There is nothing to undo yet.',
     original: 'Original tools',
     files: 'Files',
-    desk: 'Teach',
+    desk: 'For teachers',
     close: 'Close',
     return: 'Back to activity',
     done: 'Done',
@@ -302,7 +442,7 @@ export const dd365Texts = {
     question: 'Lesson question',
     penHint: 'Draw, or tap two endpoints. Your marks stay with this step.',
     presentHint: 'The board shows preset prompts and marks only. Stop sharing before you return to the desk.',
-    blocked: 'Window unavailable. Choose Present here.',
+    blocked: 'Window unavailable. Choose Present to use this page.',
     onPage: 'Return to this activity after presenting.',
     showWork: 'Show current work',
     showWorkHint: 'The current work will be visible. Check names, photos and answers first.',
@@ -311,56 +451,60 @@ export const dd365Texts = {
     expected: 'Outcome',
     check: 'Before class',
     choose: 'Start at',
-    handout: 'Save task sheet',
-    print: 'Print or save PDF',
+    handout: 'Save HTML sheet',
+    print: 'Preview task sheet',
     assignBody: 'Students see the chosen prompt, then enter the same example.',
     link: 'Copy task link',
     qr: 'Student task QR code',
-    noLink: 'This version is local. Present the prompt or give students the task sheet.',
-    noState:
-      'Links contain a preset step only. No session, names or answers are sent. Students need access to the site.',
+    noLink: 'Try a student tab or save a sheet here. Use the school site on other devices.',
+    noState: 'Only the activity, case and step are shared. Work and responses stay private.',
     copied: 'Link copied.',
     selectLink: 'Copy the selected address.',
     openTask: 'Start activity',
     safety: 'No responses included',
-    taskHint: 'After the activity, open Response card in Files to record a finding.',
-    filesTitle: 'Work and responses',
-    work: 'Current work',
-    continue: 'Keep editing',
-    save: 'Save project',
+    taskHint: 'Try the activity, then open Answer. Download your PDF and return it as instructed.',
+    filesTitle: 'My work',
+    work: 'Export work',
+    continue: 'Continue later',
+    save: 'Save progress',
     open: 'Open project',
-    solo: 'Class record',
-    card: 'Response card',
-    cardHint: 'Record a finding and give the file to your teacher.',
-    fileHint: 'Projects and response cards are separate. Save what you need before leaving.',
-    noFile: 'Save a response card for this activity.',
-    tip: 'Kept in this tab only. Nothing is sent automatically.',
-    safe: 'No name needed. Leave out personal details.',
-    a0: 'My prediction',
+    solo: 'For my teacher',
+    card: 'My response',
+    cardHint: 'Read the question, respond and save a PDF.',
+    fileHint: 'Projects may contain private media. Response PDFs include only the question and your answers.',
+    noFile: 'You can download a written response.',
+    tip: 'No autosave or automatic submission.',
+    safe: 'Leave out names and personal details.',
+    a0: 'My answer',
     a1: 'What I tried',
     a2: 'My evidence',
-    ph0: 'At first I thought…',
-    ph1: 'I changed…',
-    ph2: 'I noticed… so…',
-    openCard: 'Open response',
-    downloadCard: 'Save response',
-    printCard: 'Print response',
-    workCard: 'Give the .dd365card file to your teacher. Save the project separately.',
-    nothing: 'Add one observation first.',
-    wrong: 'This card cannot be used here. Check the activity and the file.',
-    replace: 'Replace this response with the selected file?',
-    replaceHint: 'Only the response card will be replaced. Your activity stays intact.',
+    ph0: 'I think … because …',
+    ph1: 'I tried …',
+    ph2: 'I observed …',
+    openCard: 'Open a response',
+    downloadCard: 'Download PDF',
+    printCard: 'Preview',
+    workCard: 'Return the original PDF yourself. It contains no project, photos or voice recordings.',
+    numberedCard: 'You can open numbered Safari copies such as .dd365card-2 without renaming them.',
+    nothing: 'Write your answer first.',
+    wrong: 'Choose a response PDF or legacy response from this activity.',
+    replace: 'Replace this answer?',
+    replaceHint: 'Unsaved text for this question will be replaced. Other tasks and projects stay intact.',
     confirm: 'Replace',
     ready: 'Download started. Check your Downloads.',
-    opened: 'Response card opened.',
+    opened: 'Response opened.',
+    reviewStudents: 'Compare student responses',
+    unrecordedPrompt: 'The original question was not recorded.',
+    restoreStepHint: 'Open these answers with the following prompt. The activity itself stays in place.',
     reviewTitle: 'Compare responses',
-    collect: 'Open student cards',
-    moreCards: 'Add cards',
-    how: 'Students save a card in Files and hand it in through your existing channel. Select several files to compare them here.',
-    accepts: 'Only .dd365card files for this activity. Up to 50 in this tab. Closing the tab clears the list.',
+    collect: 'Open student work',
+    moreCards: 'Add more',
+    how: 'Pupils download a PDF in Answer and return it through the usual school channel. Read the PDF or select several originals here to compare.',
+    accepts:
+      'Up to 50 original response PDFs or older responses from this activity. Reprinted PDFs are for reading only. Cleared when the tab closes.',
     loaded: 'Loaded',
     omit: 'Skipped',
-    badGroup: 'Check the activity, file size and the 50-card limit.',
+    badGroup: 'Check activity and original files. Up to 50 responses per session.',
     clearGroup: 'Clear these cards',
     areYouSure: 'Remove all responses from this tab?',
     stillThere: 'Your downloaded files will be untouched.',
@@ -388,55 +532,342 @@ export const dd365Texts = {
     tag: 'Class',
   },
 }
+
+
+// Author the two presets here. A public day is presentation, the stable key travels in saved work.
+import slot from '../lesson/release.json'
+
+type Pair = Record<Locale, string>
+type Task = {
+  code: string, topic: Pair, ask: Pair, doIt: Pair, explain: Pair, expect: Pair, coach: Pair[],
+  timing: Record<'5'|'10'|'20'|'probe'|'exit', Pair>
+}
+type Profile = {
+  title: Pair, description: Pair, accent: string, subjectKey: string, subject: Pair, team: 1|2|3,
+  limit: Pair, words: Record<string, Pair>, tasks: Task[]
+}
+export const activity: Profile = {
+  "title": {
+    "zh-HK": "數據新聞編輯室",
+    "en": "The Chart Desk"
+  },
+  "description": {
+    "zh-HK": "翻閱《數讀日報》一百期，每期八宗。從香港街市到國際賽場，讀圖文報道，蓋章判斷頭條是否有據，再看查核結果和原始資料。",
+    "en": "Explore 100 illustrated editions of The Data Daily, from Hong Kong markets to international sport. Stamp eight headlines per issue, then check the evidence and sources."
+  },
+  "subjectKey": "maths",
+  "subject": {
+    "zh-HK": "數學 · 媒體素養",
+    "en": "Maths · Media literacy"
+  },
+  "accent": "#ae321f",
+  "team": 2,
+  "limit": {
+    "zh-HK": "標題為課堂自擬的待核實說法。六年資料不足以判斷長期氣候變化。自訂資料須另行查證。",
+    "en": "Classroom headlines are claims to check. Six years do not reveal a long-term climate trend. Verify custom data separately."
+  },
+  "words": {},
+  "tasks": [
+    {
+      "code": "Baseline",
+      "topic": {
+        "zh-HK": "消失的零",
+        "en": "Missing zero"
+      },
+      "ask": {
+        "zh-HK": "看圖先擬一句標題。2024 年天文台總部酷熱日較 2023 年少了四成嗎？",
+        "en": "Draft a headline. Did very hot days at Hong Kong Observatory headquarters fall by 40% from 2023 to 2024?"
+      },
+      "doIt": {
+        "zh-HK": "先投票，再核對原始數字。把縱軸起點由 49 移到零，比較棒長與日數的減幅。",
+        "en": "Vote, then check the source table. Move the axis from 49 to zero. Compare the percentage drops in bar length and day count."
+      },
+      "explain": {
+        "zh-HK": "以 2023 年的日數為基數改稿。請同伴核對單位、基數、時段及來源，決定是否刊登。",
+        "en": "Rewrite using the 2023 count as the base. A peer checks the unit, base, dates and source before deciding whether to publish."
+      },
+      "expect": {
+        "zh-HK": "兩張刻度不同的圖卡、一句有依據的標題和同伴的刊登建議。",
+        "en": "Two cards with different baselines, a supported headline and an editor’s verdict."
+      },
+      "coach": [
+        {
+          "zh-HK": "指出起點 49。按「從零開始」，說出哪一個減幅改變了。",
+          "en": "Find 49 on the axis. Select Use zero and identify which rate changed."
+        },
+        {
+          "zh-HK": "棒長從 5 變成 3。計算酷熱日數的減幅時，為何用 54 作分母？",
+          "en": "The bar lengths go from 5 to 3. Why use 54 as the denominator for the change in days?"
+        },
+        {
+          "zh-HK": "2025 年有 53 個酷熱日。哪個標題經不起這項反例？",
+          "en": "There were 53 very hot days in 2025. Which headline does this contradict?"
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "指出起點 49。按「從零開始」，說出哪一個減幅改變了。",
+          "en": "Find 49 on the axis. Select Use zero and identify which rate changed."
+        },
+        "10": {
+          "zh-HK": "先投票，再核對原始數字。把縱軸起點由 49 移到零，比較棒長與日數的減幅。",
+          "en": "Vote, then check the source table. Move the axis from 49 to zero. Compare the percentage drops in bar length and day count."
+        },
+        "20": {
+          "zh-HK": "請同伴在「對照及互評」先判斷待核稿，再比較兩圖。用 2025 年的紀錄檢查「逐年減少」能否成立。",
+          "en": "Open Peer review. A partner chooses a check before comparing the charts. Use 2025 to test the claim of a decline every year."
+        },
+        "probe": {
+          "zh-HK": "比較 2 ÷ 5 和 2 ÷ 54。兩個分母各自代表甚麼？",
+          "en": "Compare 2 ÷ 5 with 2 ÷ 54. What does each denominator measure?"
+        },
+        "exit": {
+          "zh-HK": "棒長縮短 40%，日數由 54 日減至 52 日，減幅約 3.7%。兩個減幅相差約 36.3 個百分點。",
+          "en": "The bars shrink by 40%. The count falls from 54 to 52 days, about 3.7%. The two rates differ by about 36.3 percentage points."
+        }
+      }
+    },
+    {
+      "code": "Area",
+      "topic": {
+        "zh-HK": "會膨脹的圓",
+        "en": "Inflated circles"
+      },
+      "ask": {
+        "zh-HK": "兩個圓代表訪港旅客人次。看起來超過兩倍，數值呢？",
+        "en": "Do tourist arrivals double just because a disc looks twice as large?"
+      },
+      "doIt": {
+        "zh-HK": "先用直徑表示，再用面積表示。看兩者的面積比。",
+        "en": "Switch from diameter to area and compare the area ratios."
+      },
+      "explain": {
+        "zh-HK": "用直徑放大兩倍的例子解釋為何面積變為四倍。",
+        "en": "Explain how doubling the diameter quadruples the area."
+      },
+      "expect": {
+        "zh-HK": "一個倍數比較及一項圖例修正。",
+        "en": "One ratio comparison and one corrected legend."
+      },
+      "coach": [
+        {
+          "zh-HK": "用兩隻手指出兩圓的直徑，再猜圖面積。",
+          "en": "Trace both diameters and predict area."
+        },
+        {
+          "zh-HK": "兩個年份之間隔了多久？",
+          "en": "How far apart are the years?"
+        },
+        {
+          "zh-HK": "標題是否分清旅客人次及不同旅客人數？",
+          "en": "Do arrivals count distinct people?"
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "用兩隻手指出兩圓的直徑，再猜圖面積。",
+          "en": "Trace both diameters and predict area."
+        },
+        "10": {
+          "zh-HK": "先用直徑表示，再用面積表示。看兩者的面積比。",
+          "en": "Switch from diameter to area and compare the area ratios."
+        },
+        "20": {
+          "zh-HK": "換一組兩倍的數據，核對圖形及數字。加上來源、單位和年份。",
+          "en": "Try a second set with a 2:1 ratio and label years, units and source."
+        },
+        "probe": {
+          "zh-HK": "用邊長兩格的正方形數出四格，再看圓。",
+          "en": "Count four tiles in a two-by-two square. Now compare circles."
+        },
+        "exit": {
+          "zh-HK": "請說明 2023 與 2025 的比較不能寫成年增幅。",
+          "en": "Explain why the difference across 2023 and 2025 is not an annual rate."
+        }
+      }
+    },
+    {
+      "code": "Window",
+      "topic": {
+        "zh-HK": "消失的年份",
+        "en": "Missing years"
+      },
+      "ask": {
+        "zh-HK": "只用兩年的酷熱日數，能否說每年都在減少？",
+        "en": "Can two years show that every year is less hot?"
+      },
+      "doIt": {
+        "zh-HK": "移動左右邊界，找出可支持和反駁標題的時段。",
+        "en": "Move the time window. Find a supporting interval and a counterexample."
+      },
+      "explain": {
+        "zh-HK": "指出被省略的年份，改寫為資料足以支持的句子。",
+        "en": "Identify the omitted years and narrow the claim."
+      },
+      "expect": {
+        "zh-HK": "兩段期間、一個反例及一項限制。",
+        "en": "Two time windows, a counterexample and one limitation."
+      },
+      "coach": [
+        {
+          "zh-HK": "拉開兩端，指出一個上升的年份。",
+          "en": "Show the full range and find a rise."
+        },
+        {
+          "zh-HK": "只比較首尾，會漏掉哪一年？",
+          "en": "What disappears when we show only endpoints?"
+        },
+        {
+          "zh-HK": "把「每年」換成可以證明的日期。",
+          "en": "Replace “every year” with dates you can prove."
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "拉開兩端，指出一個上升的年份。",
+          "en": "Show the full range and find a rise."
+        },
+        "10": {
+          "zh-HK": "移動左右邊界，找出可支持和反駁標題的時段。",
+          "en": "Move the time window. Find a supporting interval and a counterexample."
+        },
+        "20": {
+          "zh-HK": "用兩個相反標題製作挑戰，再補回六年的資料並寫出限制。",
+          "en": "Test opposing headlines. Restore all six years and state a limit."
+        },
+        "probe": {
+          "zh-HK": "先顯示 2023 與 2024，再補回 2025。找出「逐年減少」的反例。",
+          "en": "Begin with 2023 and 2024, then reveal 2025 as a counterexample."
+        },
+        "exit": {
+          "zh-HK": "請以日期限定一句描述，並說出不能由六年判斷的事。",
+          "en": "Use dates in a claim and state one limit of six years of data."
+        }
+      }
+    },
+    {
+      "code": "Check",
+      "topic": {
+        "zh-HK": "蓋章審稿",
+        "en": "Stamp desk"
+      },
+      "ask": {
+        "zh-HK": "讀報道的地點、時段和導語。圖表支持整句新聞嗎？",
+        "en": "Check the location, data period and lead. Does the evidence support the whole headline?"
+      },
+      "doIt": {
+        "zh-HK": "有據選「通過」，不符或證據不足選「退回」。拖章到報紙上，或直接按章。按鐘可改為不限時。時間到仍可作答，核對反白的證據和來源。",
+        "en": "PASS a supported claim. REJECT a false or unsupported one. Drag a stamp to the paper or tap it. Tap the clock for no time limit. You can still stamp at zero. Check the highlighted evidence and source."
+      },
+      "explain": {
+        "zh-HK": "完成八宗後，挑一宗用圖中數字解釋。可只重試錯題、翻到下一期，或按報頭的「選期」接續其他稿件。",
+        "en": "After eight cases, explain one verdict using the figures. Retry mistakes, turn to the next issue or use Issues to resume an earlier one."
+      },
+      "expect": {
+        "zh-HK": "八宗審稿紀錄及一項能支持判斷的圖中證據。",
+        "en": "Eight decisions and one piece of chart evidence for a verdict."
+      },
+      "coach": [
+        {
+          "zh-HK": "先看期號和主張。比較的是誰、哪段時間、哪個數量？",
+          "en": "Check the issue and the claim. Which groups, dates and quantities matter?"
+        },
+        {
+          "zh-HK": "圖中的數字支持這一句嗎？沒有足夠資料也應退回。",
+          "en": "Does the chart support this exact claim? Reject it if the evidence is insufficient."
+        },
+        {
+          "zh-HK": "比較你的印章和正確判斷。哪一個數字或單位能解釋差異？",
+          "en": "Compare your stamp with the verdict. Which figure or unit explains the difference?"
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "第 001 期首宗從 40 秒倒數。按鐘可改為不限時，按喇叭可切換粵語、印章或靜音。拖章到報紙上，放到紙外可取消，也可直接按章。核對數字和單位。",
+          "en": "Issue 001 opens with 40 seconds. The clock turns off the limit. The speaker cycles through English voice, stamps only and mute. Drag to the paper or tap a stamp. Drop outside to cancel. Check both figures and the unit."
+        },
+        "10": {
+          "zh-HK": "在「選期」開第 003 期，輪流讀取黑臉琵鷺點算紀錄和蓋章。把后海灣的點算數乘二，能支持頭條嗎？",
+          "en": "Open issue 003 in Issues. Take turns reading the spoonbill counts and stamping. Double the Deep Bay count. Does the headline hold?"
+        },
+        "20": {
+          "zh-HK": "第 001 期開啟「深度編輯」，把起點由 49 改到零並製作兩張新聞卡。進階可選第 078 期，按鐘改為不限時。先比較兩季打擊率，再以安打總數除以正式打數總和。",
+          "en": "In issue 001 open Editor. Change 49 to zero and produce two news cards. For issue 078, turn off the clock. Compare each season’s batting averages before pooling hits and at-bats."
+        },
+        "probe": {
+          "zh-HK": "圖中沒有列出某一年，能否單靠前後兩年判斷那一年？",
+          "en": "Can two endpoints establish the value of a missing year?"
+        },
+        "exit": {
+          "zh-HK": "第 001 期首宗應退回。54 日減至 52 日，減幅約 3.7%。四成是從 49 起算的棒長減幅。",
+          "en": "Reject the lead claim in issue 001. From 54 to 52 days is a drop of about 3.7%. Bar length above 49 falls by 40%."
+        }
+      }
+    }
+  ]
+}
+const choices = Object.fromEntries(activity.tasks.map(task => [
+  task.code, { ...task, start: '#' + task.code },
+]))
+const facilitation = {
+  byCode: Object.fromEntries(activity.tasks.map(t => [t.code,t.code])),
+  library: Object.fromEntries(activity.tasks.map(t => [t.code,t.timing])),
+}
 export const dd365Lessons = {
   main: {
-    id: '011',
-    view: 'main',
-    slug: 'light-room',
-    area: 'explore',
-    subject: {
-      'zh-HK': '物理',
-      en: 'Physics',
-    },
-    team: 2,
-    doIt: {
-      'zh-HK': '固定燈片，移動透鏡，找出清晰的位置。再觀察遮去半片透鏡的效果。',
-      en: 'Fix the slide and move the lens until the image is sharp. Then cover half the lens.',
-    },
-    explain: {
-      'zh-HK': '畫面變暗、失焦和倒轉有甚麼分別？用光線圖解釋其中一項。',
-      en: 'How are dimness, blur and inversion different? Explain one effect with a ray diagram.',
-    },
-    expect: {
-      'zh-HK': '一張清晰影像與光線解釋',
-      en: 'A focused image with a ray explanation',
-    },
-    limit: {
-      'zh-HK': '使用簡化光學模型。請把屏幕亮度和成像方向分開討論。',
-      en: 'This is a simplified lens. Discuss brightness and image orientation separately.',
-    },
-    title: {
-      'zh-HK': '光學暗房',
-      en: 'The Projection Room',
-    },
-    ask: {
-      'zh-HK': '電車倒轉了。怎樣調好放映機，讓它準時開場？',
-      en: 'The tram is upside down. Can you focus the projector before the show starts?',
-    },
-    start: '',
-    dark: true,
-    accent: '#493d9a',
-    feature: false,
+    id:slot.workKey, day:slot.day ?? '◇', view:'main', slug:slot.slug, type:slot.type,
+    subject:activity.subject, team:activity.team, title:activity.title,
+    accent:activity.accent, dark:false, limit:activity.limit, facilitation, choices,
+    ...choices[slot.preset],
   },
+}
+export const workWords: Record<string,Pair> = {
+  intro:{'zh-HK':'挑戰',en:'Challenge'}, evidence:{'zh-HK':'把觀察加入回應',en:'Add observation to response'},
+  draft:{'zh-HK':'尚未儲存',en:'Unsaved work'}, save:{'zh-HK':'儲存作品',en:'Save work'},
+  open:{'zh-HK':'開啟作品',en:'Open work'}, undo:{'zh-HK':'復原',en:'Undo'}, redo:{'zh-HK':'重做',en:'Redo'},
+  saved:{'zh-HK':'已確認取得作品檔',en:'File confirmed'}, restored:{'zh-HK':'已開啟作品',en:'Work opened'},
+  reset:{'zh-HK':'再試一次',en:'Try again'}, help:{'zh-HK':'玩法',en:'How it works'},
+  local:{'zh-HK':'作品只留在本頁。離開前請儲存作品檔。',en:'Work stays on this page. Save a file before leaving.'},
+  invalid:{'zh-HK':'無法開啟這份作品，原有進度已保留。請選擇本活動的作品檔。',en:'Choose a work file from this activity. Your work has not changed.'},
+  clearTask:{'zh-HK':'要重新開始這道題目嗎？你可以按「復原」取回這一步。',en:'Start this task again? Undo will bring this step back.'},
+  replace:{'zh-HK':'開啟作品會取代目前未儲存的進度。仍要開啟嗎？',en:'Open this file and replace unsaved work?'},
+  changes:{'zh-HK':'選取檔案期間作品有改動，請再選一次。',en:'Your work changed while opening the file. Please choose it again.'},
+  fileHint:{'zh-HK':'作品檔可繼續編輯。回應 PDF 只供分享你填寫的答案。',en:'The work file is editable. A response PDF shares the answers you enter.'},
+  more:{'zh-HK':'下一題',en:'Next task'}, previous:{'zh-HK':'上一題',en:'Previous task'},
+  ...activity.words,
 }
 
-export const dd365Files = {
-  main_primary_1: {
-    'zh-HK': '銀幕照片與放映設定',
-    en: 'Screen image and settings',
-  },
-  main_alternate_1: {
-    'zh-HK': '作品與輸出',
-    en: 'Activity outputs',
-  },
-}
+// Newsroom dialogue and the reversible deadline. Keep the speech bubble
+// independent from the headline under review and its source.
+export const chiefWords = {
+  name: ['總編輯', 'CHIEF'],
+  voice: ['粵語', 'Voice'],
+  impact: ['印章', 'Stamp'],
+  silent: ['靜音', 'Mute'],
+  voiceHint: ['粵語對白及蓋章聲。按一下只保留蓋章聲。', 'English voice and stamp sounds. Press for stamps only.'],
+  impactHint: ['只有蓋章聲。按一下靜音。', 'Stamp sounds only. Press to mute.'],
+  silentHint: ['已靜音。按一下恢復粵語對白及蓋章聲。', 'Muted. Press to restore English voice and stamp sounds.'],
+  ask: ['頭條有數據支持嗎？', 'Is the claim supported?'],
+  drag: ['把章拖到報上，或按章。', 'Drag or tap a stamp.'],
+  mission: ['讀圖核實', 'Check the facts'],
+  on: ['按鐘不限時', 'Turn off'],
+  off: ['按鐘恢復', 'Resume'],
+  resume: ['按鐘恢復倒數', 'Tap to resume'],
+  enabled: ['已設倒數。按一下可改為不限時。時間到仍可作答。', 'Timer on. Press to turn it off. You can still stamp after zero.'],
+  disabled: ['不限時，按一下可恢復倒數。', 'Untimed. Press to resume the countdown.'],
+  tutorial: ['每宗倒數，按鐘可改為不限時。時間到仍可蓋章。按喇叭可選粵語對白及蓋章聲、只聽蓋章聲或靜音。', 'Tap the timer to turn it off. At zero you can still stamp. The speaker switches between English with stamp sounds, stamps only and mute.'],
+  hurry: ['快截稿了！', 'Deadline near!'],
+  overtime: ['補時！照常蓋章。', 'Extra time! Keep going.'],
+  paused: ['暫停中', 'Paused'],
+  win: ['眼光真準！', 'Sharp eye!'],
+  miss: ['且慢！再核對。', 'Hold the press!'],
+  hot: ['數字藏在哪裏？', 'Check the figures!'],
+  rage: ['停機！重查證據！', 'Stop the presses!'],
+  streak: ['連中', 'In a row'],
+  rally: ['扳回一城！', 'Great comeback!'],
+  finish: ['可以付印！', 'Ready to print!'],
+  review: ['再校對一遍！', 'One more proof!'],
+  paper: ['課堂版', 'School edition'],
+  issue: ['香港', 'HONG KONG'],
+  date: ['2027 年 1 月 11 日', '11 JAN 2027'],
+} as const

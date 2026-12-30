@@ -1,25 +1,26 @@
 {
   "slug": "light-room",
   "name": {
-    "zh-HK": "光學暗房",
-    "en": "The Projection Room"
+    "zh-HK": "數據新聞編輯室",
+    "en": "The Chart Desk"
   },
   "tagline": {
-    "zh-HK": "電車倒轉了。怎樣調好放映機，讓它準時開場？",
-    "en": "The tram is upside down. Can you focus the projector before the show starts?"
+    "zh-HK": "看圖蓋章，這則新聞能刊登嗎？",
+    "en": "Read the chart. Would you run the story?"
   },
   "description": {
-    "zh-HK": "調校物距、透鏡和光屏，觀察清晰倒像與遮光效果。用自己的燈片在街景中放映，匯出配樂工程。",
-    "en": "Adjust a lens and screen, investigate partial obstruction, then project an original slide and export a film project."
+    "zh-HK": "翻閱《數讀日報》一百期，每期八宗。從香港街市到國際賽場，讀圖文報道，蓋章判斷頭條是否有據，再看查核結果和原始資料。",
+    "en": "Explore 100 illustrated editions of The Data Daily, from Hong Kong markets to international sport. Stamp eight headlines per issue, then check the evidence and sources."
   },
   "audiences": [
     "teacher",
     "student"
   ],
   "subjects": [
-    "stem"
+    "maths"
   ],
   "levels": [
+    "primary",
     "secondary"
   ],
   "usesAi": false,
@@ -28,6 +29,10 @@
   "author": "DD365",
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-011-light-room/main/catalogue/preview.webp"
+  ],
+  "languages": [
+    "zh",
+    "en"
   ],
   "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-011-light-room/main/catalogue/icon.png"
 }
