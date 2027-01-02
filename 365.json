@@ -34,5 +34,43 @@
     "zh",
     "en"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-011-light-room/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-011-light-room/main/catalogue/icon.png",
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "數據素養",
+        "新聞識讀",
+        "圖表",
+        "標題",
+        "坐標軸",
+        "資料來源",
+        "統計"
+      ],
+      "en": [
+        "data literacy",
+        "news literacy",
+        "headlines",
+        "charts",
+        "axes",
+        "sources",
+        "statistics"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "全班打開同一期報紙，獨立為八個標題蓋章。兩人一組選出意見不同的一則，輪流指出標題中的主張和圖表中支持或限制該主張的數據。\n\n核對單位、日期及資料來源後，請每組改寫一句標題，再交換檢查。要求讀者能在圖上指出改寫時用過的兩個數值。",
+      "en": "Open the same edition and stamp the eight headlines independently. Choose a disagreement in pairs. One reader identifies the claim and the other points to the evidence and its limits.\n\nCheck units, dates and the source. Rewrite the headline and swap it with another pair. Their reader should be able to point to the two values behind the revision."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "柱形圖看起來相差很大，可以直接寫「大幅上升」嗎？",
+          "en": "Does a large visual gap justify a headline claiming a sharp rise?"
+        },
+        "answer": {
+          "zh-HK": "先查看縱軸起點、刻度和單位，再計算實際差額。若用百分比描述，請同時寫明比較的基數和時段。",
+          "en": "Read the axis baseline, scale and units, then calculate the difference. If using a percentage, identify the starting value and time period."
+        }
+      }
+    ]
+  }
 }
