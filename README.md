@@ -133,3 +133,9 @@ The registered route stays at `/light-room`. Projects and classroom responses ke
 [音訊及來源說明](DATA.md)列出總編的粵語及英語對白各十一句和兩個印章音效。配音以 ElevenLabs 製作，兩種語言版本均在本機播放。[服務條款](https://elevenlabs.io/terms-of-use)及聲庫使用條件另行適用。程式的 MIT 授權不涵蓋第三方聲庫。
 
 [Audio and data credits](DATA.md) cover eleven Cantonese lines, eleven English lines and two stamp effects. Both language editions play the finished ElevenLabs dialogue locally. The [service terms](https://elevenlabs.io/terms-of-use) and applicable voice library conditions apply separately. The code's MIT licence does not extend to the third-party voice library.
+
+## 保留作品 · Keep work
+
+在「檔案」可選擇保留作品，預設關閉。保留新聞判斷和編輯稿。未完成的輸入和課堂回應請另存。裝置副本只適用於同一瀏覽器。若管理員已為本程式開啟 365 帳戶儲存，使用者可另行確認保留帳戶副本，供同一帳戶跨裝置取回。請勿輸入私人資料。在共用電腦只用作品檔，並保留最新的下載檔案作備份。刪除副本後，已開啟的作品仍在本頁。
+
+In Files, keeping work is off by default. Keeps headline decisions and edited stories. Finish edits first and save classroom responses separately. A device copy stays in this browser. Where a portal administrator has enabled storage for this app, the user can confirm an account copy for use on another device. Use project files on shared computers. Keep personal details out of the work and download a backup. Removing a copy leaves the current page open.

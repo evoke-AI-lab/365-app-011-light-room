@@ -26,6 +26,11 @@ export function newsbook({key,codes,initial,valid}){
   set:(task,value)=>owner(task).set(task,value),
   dirty:()=>desk.dirty()||editor.dirty(),
   read:unpack,
+  text(){
+   const item=JSON.parse(editor.text())
+   item.data.Check=JSON.parse(desk.text()).data.Check
+   return JSON.stringify(item)
+  },
   request(){
    const a=editor.request(),b=desk.request(),rev=revision()
    const item=JSON.parse(a.text)
@@ -35,10 +40,10 @@ export function newsbook({key,codes,initial,valid}){
   applyExercise(packet,rev){
    return rev===revision()&&editor.applyExercise(packet,editor.revision())
   },
-  open(text,rev){
+  open(text,rev,fromFile=true){
    if(rev!==revision())return false
    const {sheet,game}=unpack(text)
-   return editor.open(sheet,editor.revision())&&desk.open(game,desk.revision())
+   return editor.open(sheet,editor.revision(),fromFile)&&desk.open(game,desk.revision(),fromFile)
   }
  }
 }
